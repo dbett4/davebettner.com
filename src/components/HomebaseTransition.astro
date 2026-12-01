@@ -1,0 +1,20 @@
+<style is:global>
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+    .masthead { view-transition-name: homebase-masthead; }
+    .page-intro { view-transition-name: homebase-intro; }
+    .featured-screen, .project-preview picture { view-transition-name: homebase-screen; }
+    ::view-transition-old(root), ::view-transition-old(homebase-masthead), ::view-transition-old(homebase-intro) { display: none; }
+    ::view-transition-new(root), ::view-transition-group(homebase-masthead), ::view-transition-new(homebase-masthead), ::view-transition-group(homebase-intro) { animation: none; }
+    ::view-transition-group(homebase-masthead) { z-index: 2; background: var(--page); }
+    ::view-transition-new(homebase-intro) { animation-duration: 220ms; animation-timing-function: cubic-bezier(.23, 1, .32, 1); }
+    ::view-transition-group(homebase-screen) { animation-duration: 400ms; animation-timing-function: cubic-bezier(.77, 0, .175, 1); }
+  }
+</style>
+<script is:inline>
+  addEventListener('pageswap', (event) => {
+    const pair = { '/work/': '/work/homebase/', '/work/homebase/': '/work/' };
+    const to = event.activation?.entry?.url;
+    if (event.viewTransition && (!to || new URL(to).pathname !== pair[location.pathname])) event.viewTransition.skipTransition();
+  });
+</script>

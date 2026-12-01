@@ -1,8 +1,10 @@
 ---
 import Profile from '../../layouts/Profile.astro';
+import HomebaseTransition from '../../components/HomebaseTransition.astro';
 const description = 'Homebase is a private operating workspace connecting client relationships, projects, content, and agent work across a founder’s five businesses.';
 ---
 <Profile title="Homebase — Dave Bettner" description={description} page="work">
+  <HomebaseTransition />
   <section class="page-intro wrap">
     <h1>Homebase</h1>
     <p class="lead">{description}</p>

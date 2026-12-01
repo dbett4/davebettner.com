@@ -1,9 +1,11 @@
 ---
 import Profile from '../../layouts/Profile.astro';
 import SelectedProducts from '../../components/SelectedProducts.astro';
+import HomebaseTransition from '../../components/HomebaseTransition.astro';
 import { projects } from '../../data/profile-projects';
 ---
 <Profile title="Projects — Dave Bettner" page="work" description="Explore Dave Bettner’s current work on Homebase, a private business operating workspace, alongside Passal, Leasekite, Krowbar, and agent tools.">
+  <HomebaseTransition />
   <section class="page-intro wrap">
     <h1>Products and tools.</h1>
   </section>

@@ -3,7 +3,7 @@ import Profile from '../layouts/Profile.astro';
 import WorkstationMedia from '../components/WorkstationMedia.astro';
 import SelectedProducts from '../components/SelectedProducts.astro';
 import NoteList from '../components/NoteList.astro';
-import { reportingTools } from '../data/profile-projects';
+import { liveFlagshipApps, reportingTools } from '../data/profile-projects';
 import { profileHeadline } from '../data/seo';
 import { getPublishedNotes } from '../lib/notes';
 import '../styles/workstation.css';
@@ -24,6 +24,21 @@ const notes = (await getPublishedNotes()).slice(0, 3);
   </section>
   <section id="selected-work" class="section selected-work wrap">
     <h2>Selected work</h2>
+    <div class="live-flagships">
+      {liveFlagshipApps.map(app => (
+        <article class="project">
+          <div>
+            <h3><a href={app.liveUrl}>{app.name}</a></h3>
+            <p>{app.summary}</p>
+          </div>
+          <div>
+            <a href={app.liveUrl} aria-label={`Launch live app: ${app.name}`}>Launch live app</a>
+            <a href={`/work/${app.id}/`} aria-label={`About the project: ${app.name}`}>Details</a>
+            <a href={app.repo} aria-label={`View repository: ${app.name}`}>View repository</a>
+          </div>
+        </article>
+      ))}
+    </div>
     <article class="stress-test-feature">
       <h3><a href="/close-agent-stress-test/">Close-Agent Stress Test</a></h3>
       <p>Run five financial-close scenarios and see which adjustments a verified workflow would accept, block, or send for review. Start with an accrual that the report already includes in part.</p>

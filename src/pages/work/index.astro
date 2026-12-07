@@ -1,12 +1,29 @@
 ---
 import Profile from '../../layouts/Profile.astro';
 import SelectedProducts from '../../components/SelectedProducts.astro';
-import { projects, reportingTools } from '../../data/profile-projects';
+import { liveFlagshipApps, projects, reportingTools } from '../../data/profile-projects';
 ---
 <Profile title="Enterprise and Applied AI Projects — Dave Bettner" page="work" description="Explore Dave Bettner’s enterprise reporting implementations, applied AI workflows, and open-source tools.">
   <section class="page-intro wrap">
     <h1>Enterprise delivery and applied AI</h1>
     <p class="lead">Reporting integrations, agent tools for financial workflows, and tests that check what changed.</p>
+  </section>
+  <section class="section wrap" aria-labelledby="live-apps-heading">
+    <h2 id="live-apps-heading">Live deployed applications</h2>
+    <div class="live-flagships">
+      {liveFlagshipApps.map(app => (
+        <article class="project">
+          <h3><a href={app.liveUrl}>{app.name}</a></h3>
+          <p>{app.summary}</p>
+          <p class="project-limit">{app.scope}</p>
+          <div class="project-links">
+            <a href={app.liveUrl} aria-label={`Launch live app: ${app.name}`}>Launch live app</a>
+            <a href={`/work/${app.id}/`} aria-label={`About the project: ${app.name}`}>About the project</a>
+            <a href={app.repo} aria-label={`View repository: ${app.name}`}>View repository</a>
+          </div>
+        </article>
+      ))}
+    </div>
   </section>
   <section class="section wrap" aria-labelledby="delivery-heading">
     <h2 id="delivery-heading">Reporting implementations</h2>

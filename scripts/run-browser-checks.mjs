@@ -96,6 +96,7 @@ const pending = [
   [[process.execPath, 'scripts/capture-soft-fade.mjs'], [process.execPath, 'scripts/verify-soft-fade.mjs']],
   [[process.execPath, 'scripts/verify-build-notes.mjs']],
   [[process.execPath, 'scripts/verify-workflow-lesson.mjs']],
+  [[process.execPath, 'scripts/verify-close-agent-stress-test.mjs']],
 ];
 const total = pending.flat().length;
 const worker = async () => {

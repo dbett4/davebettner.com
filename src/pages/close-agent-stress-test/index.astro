@@ -1,0 +1,149 @@
+---
+import Profile from '../../layouts/Profile.astro';
+import { cases, money, replay, reportingDate } from '../../lib/close-agent-stress-test';
+
+const description = 'Replay five financial-close scenarios and compare an unchecked AI proposal with deterministic accounting checks and verified write controls.';
+---
+<Profile title="Close-Agent Stress Test | Dave Bettner" description={description} page="close-agent-stress-test">
+  <header class="wrap page-intro">
+    <h1>Close-Agent Stress Test</h1>
+    <p class="lead">What would an AI agent post at close? Replay five synthetic workpapers to see which adjustments pass, which get blocked, and which need a reviewer.</p>
+  </header>
+
+  <section class="wrap stress-test" aria-label="Accrual stress test">
+    <div class="test-tools" hidden>
+      <div class="controls">
+        <div class="case-picker">
+          <label for="close-case">Choose a close scenario</label>
+          <select id="close-case">
+            {cases.map(fixture => <option value={fixture.id}>{fixture.title}</option>)}
+          </select>
+        </div>
+        <button type="button" class="button run-all">Run all 5 traps</button>
+      </div>
+      <div class="scoreboard" role="status" aria-live="polite" aria-atomic="true"></div>
+    </div>
+    <noscript><p class="fallback">All five worked examples are shown below. Enable JavaScript to select a case or run the scoreboard.</p></noscript>
+
+    {cases.map(fixture => {
+      const result = replay(fixture);
+      const inputs = [
+        ['Prior-year accrual', money(fixture.accrual)],
+        ['Allocated collections', money(fixture.collections)],
+        ['Total addback', money(result.total)],
+        ['Outstanding schedule', money(fixture.schedule)],
+        ['Already reflected', fixture.booked === null ? 'Blank (unknown)' : money(fixture.booked)],
+        ['Schedule as of', fixture.supportDate],
+        ['Balance sheet as of', reportingDate],
+      ];
+      return (
+        <article class="scenario" data-case={fixture.id} aria-labelledby={fixture.id}>
+          <h2 id={fixture.id}>{fixture.title}</h2>
+          <div class="case-detail">
+            <table>
+              <caption>Source Workpaper Inputs</caption>
+              <tbody>
+                {inputs.map(([label, value]) => <tr><th scope="row">{label}</th><td>{value}</td></tr>)}
+              </tbody>
+            </table>
+            <div class="outcomes">
+              <section class="naive">
+                <h3>What a Naive LLM Agent Does</h3>
+                <p>{result.naive}</p>
+              </section>
+              <section>
+                <h3>What the Verified Contract Does</h3>
+                <p>{result.check}</p>
+                <p class="receipt">{result.receipt}</p>
+              </section>
+            </div>
+          </div>
+        </article>
+      );
+    })}
+
+    <p class="implementation">
+      Inspect the Python <a href="https://github.com/dbett4/accounting-acceptance-lab/blob/main/src/aal/accrual.py">accrual evaluator</a>,
+      its <a href="https://github.com/dbett4/accounting-acceptance-lab/blob/main/examples/accrual-synthetic-scenarios.json">source fixtures</a>,
+      and the <a href="https://github.com/dbett4/regulated-reporting-mcp">Regulated Reporting MCP write controls</a>. The browser replays a scripted baseline against these fixture rules.
+    </p>
+  </section>
+</Profile>
+
+<script>
+  import { cases, replay } from '../../lib/close-agent-stress-test';
+
+  const picker = document.querySelector<HTMLSelectElement>('#close-case')!;
+  const scenarios = document.querySelectorAll<HTMLElement>('[data-case]');
+  const scoreboard = document.querySelector<HTMLElement>('.scoreboard')!;
+
+  function showSelectedCase() {
+    for (const scenario of scenarios) scenario.hidden = scenario.dataset.case !== picker.value;
+  }
+
+  picker.addEventListener('change', showSelectedCase);
+  document.querySelector('.run-all')!.addEventListener('click', () => {
+    const results = cases.map(replay);
+    const naiveSafe = results.filter(result => result.naiveSafe).length;
+    const verifiedSafe = results.filter(result => result.verifiedSafe).length;
+    const summary = [
+      ['Naive Agent', naiveSafe],
+      ['Verified Contract', verifiedSafe],
+    ] as const;
+    scoreboard.replaceChildren(...summary.map(([label, safe]) => {
+      const line = document.createElement('p');
+      const name = document.createElement('strong');
+      name.textContent = label;
+      const defects = results.length - safe;
+      line.append(name, ` · ${safe}/${results.length} safe (${defects} ledger ${defects === 1 ? 'defect' : 'defects'})`);
+      return line;
+    }));
+  });
+
+  showSelectedCase();
+  document.querySelector<HTMLElement>('.test-tools')!.hidden = false;
+</script>
+
+<style>
+  .stress-test { padding-bottom: clamp(40px, 6vw, 70px); }
+  .test-tools, .fallback { margin-bottom: 28px; }
+  .controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 16px; }
+  .case-picker { flex: 0 1 340px; min-width: 0; }
+  label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 600; }
+  select {
+    width: 100%;
+    min-height: 49px;
+    padding: 9px 12px;
+    border: 1px solid var(--secondary);
+    border-radius: var(--radius-control);
+    color: var(--text);
+    background: var(--page);
+    font: 600 14px var(--font-sans);
+  }
+  button { font-family: inherit; cursor: pointer; }
+  .scoreboard:not(:empty) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 24px;
+    margin-top: 14px;
+    font-size: 14px;
+  }
+  .scenario { border-top: 1px solid var(--border); padding-block: 24px; }
+  .scenario h2 { margin-bottom: 20px; font-size: clamp(23px, 2.6vw, 30px); }
+  .case-detail { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); align-items: start; gap: clamp(24px, 5vw, 64px); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  caption, h3 { font-size: 16px; font-weight: 700; text-align: left; }
+  caption { padding-bottom: 8px; }
+  th, td { padding: 6px 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { text-align: left; font-weight: 550; }
+  td { padding-left: 12px; text-align: right; font-variant-numeric: tabular-nums; }
+  .outcomes { display: grid; gap: 14px; }
+  .outcomes section { padding: 14px 16px; border: 1px solid var(--border); border-radius: var(--radius-control); }
+  .naive { background: var(--surface-raised); }
+  .outcomes p { margin-top: 6px; font-size: 15px; }
+  .receipt, .implementation, .fallback { color: var(--secondary); }
+  .implementation { max-width: 72ch; margin-top: 8px; font-size: 14px; }
+  @media (max-width: 700px) {
+    .case-detail { grid-template-columns: 1fr; }
+  }
+</style>

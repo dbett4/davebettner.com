@@ -3,12 +3,12 @@ import Profile from '../../layouts/Profile.astro';
 import { projects } from '../../data/profile-projects';
 
 const contents = [
-  ['role', 'My role'],
+  ['role', 'Workflow design'],
   ['selected-work', 'Internal work'],
-  ['stack', 'Current operating stack'],
-  ['lessons', 'Lessons'],
-  ['new-role', 'In a new role'],
-  ['public-evidence', 'Public evidence'],
+  ['stack', 'Integration and verification'],
+  ['lessons', 'What I test'],
+  ['new-role', 'Deployment approach'],
+  ['public-evidence', 'Public tools and demos'],
 ];
 const evidenceIds = ['accounting-acceptance-lab', 'regulated-reporting-mcp', 'hermes-deployment-lab'];
 const evidence = [
@@ -17,18 +17,18 @@ const evidence = [
   })),
   {
     name: 'Krowbar', href: '/work/krowbar/', action: ['Open the demo', 'https://krowbar.app/'],
-    summary: 'A project workspace that helps people and AI assistants pick up work without rebuilding its context. The public demo uses fictional data and simulated updates.',
+    summary: 'A reporting workspace for handing off proposed changes, review decisions, and update history. The interactive demo lets you review a simulated update and undo it.',
   },
 ];
 ---
 <Profile
-  title="AI Workflows and Agent Stack — Dave Bettner"
-  description="How Dave Bettner designs AI workflows that connect agents to enterprise applications and check the results. Internal reporting examples, the personal agent stack, and public projects you can inspect."
+  title="Applied AI Workflows — Dave Bettner"
+  description="Dave Bettner’s applied AI delivery work, including Workiva financial reporting, an API batching benchmark, and public tools for agent integration and evaluation."
   page="ai-workflows"
 >
   <section class="page-intro wrap">
-    <h1>AI workflows people can verify.</h1>
-    <p class="lead">I turn business requirements into AI workflows that people can use and check. They connect to enterprise applications, compare results with source records, and include a clear process for review and recovery.</p>
+    <h1>Applied AI for financial reporting</h1>
+    <p class="lead">I build workflows that connect reporting systems to source records, check the results, and give finance teams a way to review exceptions and recover failed updates.</p>
     <div class="actions">
       <a class="button" href="#selected-work">See the internal work</a>
     </div>
@@ -45,29 +45,17 @@ const evidence = [
 
       <div class="prose workflow-story">
         <section id="role">
-          <h2>What I own and what AI tools contribute.</h2>
-          <p>I have more than 10 years of enterprise software and reporting experience, including Workiva delivery leadership at LSL. Since March 2026, I have extended that background into AI-assisted integrations, reporting workflows, and a personal agent stack.</p>
-          <dl class="ownership">
-            <div>
-              <dt>I own</dt>
-              <dd>The problem definition, source decisions, priorities, controls, and acceptance criteria. I translate requirements into mappings and operating rules, direct the implementation, investigate failures, and judge the result against the requirement. I connect the work into a coherent process and check it against source records and the actual state of the application.</dd>
-            </div>
-            <div>
-              <dt>AI coding tools contribute</dt>
-              <dd>Implementation, analysis, tests, and review for Python tools, API integrations, and reporting components.</dd>
-            </div>
-          </dl>
+          <h2>Workflow design</h2>
+          <p>I map financial inputs to report sections and agree on acceptance criteria with the people reviewing the work. I put repeatable checks into code and use approvals for changes that need judgment.</p>
         </section>
 
         <section id="selected-work">
-          <h2>Selected internal work.</h2>
-          <p>Workiva, an enterprise reporting platform, is a demanding setting for automation. Financial values, linked documents, changing sources, ownership, and presentation all have to agree. These examples come from internal reporting work.</p>
+          <h2>Internal reporting workflows</h2>
 
           <article class="workflow-example">
             <h3>Cash-flow reporting with recurring updates</h3>
-            <p>A cash-flow report draws on many workpapers, and each update has to stay consistent with them. I directed an internal workflow that connects 11 workpapers to 12 report sections and 1,249 financial report cells.</p>
+            <p>I built an internal cash-flow review workflow that connects 11 source workpapers to 12 report sections and 1,249 financial cells.</p>
             <p>The workflow keeps source references, assembles the linked spreadsheets and documents, and updates the existing report. It includes 69 arithmetic checks and 34 source comparisons.</p>
-            <p class="example-scope">The accepted result is an internal review workflow. Accounting acceptance and client release remain separate decisions.</p>
             <details>
               <summary>Recovery rehearsal and export review</summary>
               <p>A controlled rehearsal refreshed changed inputs, then restored all 1,249 report cells in both the spreadsheet and the document, 2,498 numeric values in total. A separate review inspected 12 exported pages.</p>
@@ -76,15 +64,15 @@ const evidence = [
 
           <article class="workflow-example">
             <h3>Municipal budget book and team intake</h3>
-            <p>A budget book depends on many contributors, and each input has to reach the right place. I directed development of a 264-page internal budget book and an intake process that matches reviewed updates to the exact book section for each of 85 budget units.</p>
-            <p>The package connects financial inputs, linked outputs, charts, narrative review, and ownership of the next input. It combines the technical build with a process for multiple contributors.</p>
-            <p class="example-scope">Independent reviews accepted the internal handoff and the internal seven-file import rehearsal, covering update behavior, restoration, and presentation. That acceptance does not establish client release, staff adoption, or operation in the City workspace.</p>
+            <p>I architected a 264-page internal municipal budget book and a contributor intake workflow that routes reviewed updates to the right section for each of 85 budget units.</p>
+            <p>The workflow connects financial inputs, linked outputs, charts, and narrative review. It records who owns each input.</p>
+            <p class="example-scope">An internal seven-file import rehearsal verified update behavior, restoration, and presentation.</p>
           </article>
 
           <article class="workflow-example">
             <h3>Update and validation benchmark</h3>
             <table class="benchmark-table">
-              <caption>Matched Workiva update-and-validation operation. Both runs completed the same 48 checks.</caption>
+              <caption>Local benchmark of one matched Workiva update-and-validation run. Both runs completed the same 48 checks.</caption>
               <colgroup><col style="width: 42%" /><col style="width: 29%" /><col style="width: 29%" /></colgroup>
               <thead><tr><th scope="col">Measure</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
               <tbody>
@@ -93,71 +81,42 @@ const evidence = [
                 <tr><th scope="row">Checks completed</th><td>48</td><td>48</td></tr>
               </tbody>
             </table>
-            <p class="example-scope">Batching remote operations was among the execution changes. This result covers one matched operation. It does not establish whole-engagement time savings or labor savings.</p>
+            <p class="example-scope">Batching API requests helped cut runtime by 77% and requests by 78% in this benchmark.</p>
           </article>
 
           <article class="workflow-example">
             <h3>Grading agents on application state</h3>
             <p>I developed a capability evaluation that graded agents against the actual Workiva state. Two agent configurations each passed all 7 predefined sandbox tasks. One task required refusing an inconsistent change, and both refused it correctly.</p>
-            <p class="example-scope">These are predefined sandbox tasks. They do not establish a general reliability rate for either configuration.</p>
           </article>
         </section>
 
         <section id="stack">
-          <h2>My current operating stack.</h2>
-          <p>I use T3 Code as my coding workspace, with its backend running on a Linux VPS at Netcup. Codex and Claude help me implement and review changes. Hermes coordinates ongoing agent work on the same server. I configured the environment and operating rules around these existing tools.</p>
+          <h2>Integration and verification</h2>
           <dl class="stack-layers">
             <div>
-              <dt>T3 Code</dt>
-              <dd>The workspace for project threads, coding sessions, terminal commands, and reviewing source changes. Its SQLite state connects each thread to its model selection, provider session, branch, and worktree. Source files live in the Git checkout.</dd>
-            </div>
-            <div>
-              <dt>Linux VPS</dt>
-              <dd>The Netcup server runs T3’s backend, active repositories, isolated Git worktrees, command-line tools, and browser automation. Systemd manages the T3 service and its logs. My laptop is the interface and control terminal; hosted providers handle model inference.</dd>
-            </div>
-            <div>
-              <dt>Roles and routing</dt>
-              <dd>Codex and Claude clients use configured wrappers and a private model proxy over Tailscale. Their tools execute on the VPS. Hermes provides ongoing coordination and scheduled work. Assignments have an owner, a clear scope, and acceptance criteria.</dd>
-            </div>
-            <div>
-              <dt>Context and memory</dt>
-              <dd>Repository memory and reusable skills retain decisions and procedures in files that can be reviewed in Git. Agents use them to find the relevant source, then inspect the current checkout or application before making a change.</dd>
-            </div>
-            <div>
-              <dt>Tools and integrations</dt>
-              <dd>Workiva API and MCP access, a shared command interface, and Python tools give agents tested ways to inspect and change application objects. Stable operations move into reusable code.</dd>
+              <dt>Application access</dt>
+              <dd>Workiva APIs and MCP tools support scoped reads and updates. Reusable Python tools generate reporting links, formulas, and validation checks.</dd>
             </div>
             <div>
               <dt>Execution controls</dt>
-              <dd>Revision and ownership checks define what may change. Scoped changesets, records of the prior state, and recovery paths help reconcile a failed action or a response whose outcome is unknown.</dd>
+              <dd>Revision and ownership checks define what can change. The workflow records prior values so the team can reconcile an interrupted update or restore the previous state.</dd>
             </div>
             <div>
-              <dt>Evaluation and evidence</dt>
-              <dd>Readbacks from the application, regression tests, capability graders, retained exports, and separate review compare actual results with the stated requirement. Each passing check states what it covers.</dd>
-            </div>
-            <div>
-              <dt>Publishing</dt>
-              <dd>GitHub keeps source history. This Astro site publishes through Wrangler to Cloudflare Workers. The VPS runs the development environment; Cloudflare serves the public site.</dd>
+              <dt>Evaluation</dt>
+              <dd>Source comparisons, application readbacks, and regression cases check the saved result against the acceptance criteria.</dd>
             </div>
           </dl>
-          <p><a href="/notes/operating-stack/">Read how T3, the VPS, and the agent stack fit together</a>, including backend state, model routing, session recovery, and a site update from task to live release. <a href="/notes/cloudflare-build-workflow/">See how I ship this site with Cloudflare</a>.</p>
+          <p><a href="/notes/operating-stack/">Read the operating stack write-up</a> for the Linux environment, project state, and coordination behind this work.</p>
         </section>
 
         <section id="lessons">
-          <h2>What changed as I learned.</h2>
-          <p>Early approaches sometimes produced repeated coordination, one-off scripts, and reassuring status reports without closing the task. Those failures led to four changes.</p>
-          <ul class="lead-list">
-            <li><strong>Make application access reusable.</strong> Agents kept repeating the same navigation and writing one-off clients. Shared interfaces and searchable operating recipes now give them tested operations instead.</li>
-            <li><strong>Make completion observable.</strong> Out-of-date inventories and agents agreeing with each other had caused rework. I shifted to reading current state, defining the intended change, and comparing the result with that expectation.</li>
-            <li><strong>Keep coordination proportional.</strong> Adding agents and proof files did not consistently improve delivery. I gave each assignment a separate area to change and grouped related edits into coherent changesets, with scripted prechecks where a model was unnecessary.</li>
-            <li><strong>Test the controls themselves.</strong> Review found defects in the controls, including rollback, link scope, cached verdicts, parsing compatibility, and preservation. I reproduced those failures, then directed repairs and regression checks before adopting the changes.</li>
-          </ul>
-          <p><a href="/learn/verify-an-ai-update/">Try the workflow lesson</a> to practice checking an update and recovering safely.</p>
+          <h2>What I test</h2>
+          <p>I test the failure paths that can leave a report wrong or an update duplicated. Cases include stale sources, incorrect formulas, changes outside the allowed scope, and lost write responses. For a lost response, I read the application before retrying.</p>
+          <p><a href="/learn/verify-an-ai-update/">Try the workflow lesson</a> to practice checking and recovering an update.</p>
         </section>
 
         <section id="new-role">
-          <h2>How I would start in a new role.</h2>
-          <p>My strongest fit is with AI workflow, automation, and implementation teams that need to connect business requirements to working software and an operating process.</p>
+          <h2>Deployment approach</h2>
           <ol class="lead-list steps">
             <li><strong>Choose one recurring workflow.</strong> Its inputs, decision points, and outputs should be open to inspection.</li>
             <li><strong>Map it with the people who use it.</strong> Identify sources, owners, exceptions, and acceptance criteria.</li>
@@ -169,8 +128,7 @@ const evidence = [
         </section>
 
         <section id="public-evidence">
-          <h2>Public evidence you can inspect.</h2>
-          <p>These public repositories and the Krowbar demo use synthetic, mock, or fictional data, separate from the internal reporting work. Each project page states its scope and limits.</p>
+          <h2>Public tools and demos</h2>
           <ul class="evidence-list">
             {evidence.map(({ name, href, summary, action: [label, url] }) => <li>
               <h3><a href={href}>{name}</a></h3>
@@ -178,7 +136,7 @@ const evidence = [
               <a class="evidence-action" href={url} aria-label={`${label}: ${name}`}>{label}</a>
             </li>)}
           </ul>
-          <p>My main project is <a href="/work/homebase/">Homebase</a>, a private workspace connecting business records, content, and agent work. The case study explains what exists and what is still being developed. My <a href="/work/">project index</a> also covers Passal and Leasekite.</p>
+          <p><a href="/work/">Browse more technical projects</a>.</p>
           <div class="actions"><a class="button" href="mailto:dbett4@gmail.com">Email Dave</a></div>
         </section>
       </div>
@@ -214,10 +172,6 @@ const evidence = [
   .workflow-story h3 { letter-spacing: -.015em; }
   .workflow-story > section > a { display: inline-flex; min-height: 44px; align-items: center; margin-top: 12px; font-size: 15px; }
 
-  .ownership { margin: 28px 0 0; }
-  .ownership > div { display: grid; grid-template-columns: 168px 1fr; gap: 24px; padding-block: 20px; border-top: 1px solid var(--border); }
-  .ownership dt { font-weight: 650; }
-  .ownership dd { margin: 0; }
 
   .workflow-example { margin-top: 40px; padding-top: 26px; border-top: 2px solid var(--accent); }
   .workflow-example h3 { margin-bottom: 14px; font-size: 21px; line-height: 1.35; }
@@ -256,7 +210,6 @@ const evidence = [
   }
 
   @media (max-width: 700px) {
-    .ownership > div { grid-template-columns: 1fr; gap: 4px; }
     .stack-layers, .evidence-list { grid-template-columns: 1fr; }
     .workflow-example { margin-top: 32px; }
     .workflow-example h3 { font-size: 20px; }

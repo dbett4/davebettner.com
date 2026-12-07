@@ -53,7 +53,7 @@ try {
   check(axeViolations.length === 0, 'homepage has no axe violations', JSON.stringify(axeViolations.map((violation) => violation.id)));
 
   const explore = page.getByRole('link', { name: 'View selected work', exact: true });
-  check(await explore.getAttribute('href') === '#selected-work', 'primary action targets the selected products');
+  check(await explore.getAttribute('href') === '#selected-work', 'primary action targets selected work');
   await explore.click();
   await page.waitForURL(fixtureUrl('/#selected-work'));
   check(await page.locator('#selected-work').isVisible(), 'primary action reaches the selected work');
@@ -68,18 +68,18 @@ try {
   check(await page.locator('.story-brief').textContent().then(text => /Client identity and implementation materials are not public/.test(text)), 'customer case keeps the client privacy disclosure');
 
   await page.goto(fixtureUrl('/'), { waitUntil: 'networkidle' });
-  const roleTarget = page.getByText(/targeting forward deployed engineering and adjacent customer-facing technical roles/i);
-  check(await roleTarget.isVisible(), 'homepage names the target role in the hero');
+  const roleTarget = page.getByRole('heading', { name: 'Enterprise Solutions Architect & Applied AI Builder', exact: true });
+  check(await roleTarget.isVisible(), 'homepage names the enterprise solutions and applied AI focus in the hero');
   await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'AI Workflows', exact: true }).click();
   await page.waitForURL(fixtureUrl('/ai-workflows/'));
   check(await page.locator('.masthead a[aria-current="page"]').innerText() === 'AI Workflows', 'AI Workflows has its own active navigation state');
   const sectionNavigation = page.getByRole('navigation', { name: 'On this page' });
-  check(await sectionNavigation.getByRole('link', { name: 'Public evidence', exact: true }).isVisible(), 'AI workflow sections are reachable through on-page navigation');
+  check(await sectionNavigation.getByRole('link', { name: 'Public tools and demos', exact: true }).isVisible(), 'AI workflow sections are reachable through on-page navigation');
   check(await page.locator('.benchmark-table tbody').innerText().then(text => /Runtime\s+58\.3 seconds\s+13\.4 seconds[\s\S]*API requests\s+110\s+24[\s\S]*Checks completed\s+48\s+48/.test(text)), 'benchmark table shows matched before and after values');
-  check(await page.locator('.benchmark-table + .example-scope').textContent().then(text => /does not establish whole-engagement time savings or labor savings/.test(text)), 'benchmark keeps its scope limitation');
-  await sectionNavigation.getByRole('link', { name: 'Public evidence', exact: true }).click();
+  check(await page.locator('.benchmark-table caption').textContent().then(text => /Local benchmark of one matched Workiva update-and-validation run/.test(text)), 'benchmark keeps its scope limitation');
+  await sectionNavigation.getByRole('link', { name: 'Public tools and demos', exact: true }).click();
   await page.waitForURL(fixtureUrl('/ai-workflows/#public-evidence'));
-  check(await page.getByRole('heading', { name: 'Public evidence you can inspect.', exact: true }).isVisible(), 'section navigation reaches public technical evidence');
+  check(await page.getByRole('heading', { name: 'Public tools and demos', exact: true }).isVisible(), 'section navigation reaches public technical evidence');
 
   await page.goto(fixtureUrl('/'), { waitUntil: 'networkidle' });
   await page.keyboard.press('Tab');
@@ -88,29 +88,13 @@ try {
   check(await page.evaluate(() => location.hash === '#main'), 'skip link updates the URL hash');
   check(await page.locator('main#main').evaluate((element) => element === document.activeElement), 'skip destination receives programmatic focus');
 
-  const selectedProducts = await page.evaluate(() => [...document.querySelectorAll('#selected-work .selected-product')].map(product => ({
-    name: product.querySelector('h3')?.textContent?.trim(),
-    href: product.querySelector('.product-link')?.getAttribute('href') ?? null,
-    status: product.querySelector('.product-status')?.textContent?.trim() ?? null,
-    image: product.querySelector('img')?.getAttribute('src'),
-  })));
-  check(JSON.stringify(selectedProducts.map(p => [p.name, p.href, p.status])) === JSON.stringify([
-    ['Passal', 'https://passal.app/', null],
-    ['Leasekite', null, 'Work in progress'],
-    ['Krowbar', 'https://krowbar.app/', null],
-    ['Lockfield', 'https://lockfield.co/', null],
-  ]), 'selected products have exact site links and honest Leasekite status', JSON.stringify(selectedProducts));
-  check(selectedProducts.every(p => p.image?.startsWith('/images/selected-work/')), 'selected products use their existing screenshots');
-
-  const featured = page.locator('#selected-work .featured-homebase');
-  check(await featured.getByRole('heading', { name: 'Homebase', exact: true }).isVisible(), 'Homebase leads selected work');
-  check(await featured.evaluate(element => Boolean(element.compareDocumentPosition(document.querySelector('.selected-products')) & Node.DOCUMENT_POSITION_FOLLOWING)), 'Homebase precedes the supporting products');
-  await featured.getByRole('link', { name: 'Read the Homebase case study', exact: true }).click();
-  await page.waitForURL(fixtureUrl('/work/homebase/'));
-  check(await page.getByRole('heading', { name: 'Homebase', exact: true }).isVisible(), 'Homebase feature opens its case study');
-  check(await page.locator('figcaption').textContent().then(text => /fictional work.*private/i.test(text)), 'Homebase preview discloses fictional work and private scope');
-  check(await page.locator('main').textContent().then(text => /Agent execution and external integrations are still being developed and verified/.test(text)), 'Homebase distinguishes current work from unfinished integrations');
-  await page.goto(fixtureUrl('/'), { waitUntil: 'networkidle' });
+  const selected = page.locator('#selected-work');
+  check(await selected.getByRole('heading', { name: 'Workiva reporting automation', exact: true }).isVisible(), 'selected work includes Workiva reporting automation');
+  check(await selected.getByRole('heading', { name: 'Connected-reporting implementation', exact: true }).isVisible(), 'selected work includes the connected-reporting case');
+  check(await selected.getByRole('heading', { name: 'Krowbar', exact: true }).isVisible(), 'Krowbar is featured on the homepage');
+  check(await selected.getByRole('link', { name: 'Visit Krowbar', exact: true }).getAttribute('href') === 'https://krowbar.app/', 'Krowbar links to its demo');
+  check(await selected.locator('.selected-product img').evaluateAll(images => images.length === 1 && images[0].getAttribute('src') === '/images/selected-work/krowbar-desktop.png'), 'Krowbar uses its existing desktop screenshot');
+  check(await selected.getByRole('heading', { name: /^(Homebase|Passal|Leasekite|Lockfield)$/ }).count() === 0, 'secondary projects are outside the homepage showcase');
 
   const desktopNames = await page.evaluate(() => [...document.querySelectorAll('.technical-work .project')].map((project) => ({
     name: project.querySelector('h3 a')?.textContent?.trim(),
@@ -138,11 +122,33 @@ try {
   check(workStructure.projectHeadings.length === 2 && workStructure.projectHeadings.every((heading) => heading.href?.startsWith('/work/')), 'work project names are links', JSON.stringify(workStructure.projectHeadings));
   check(workStructure.links.every((project) => project.aboutLabel?.startsWith('About the project: ') && project.repositoryLabel?.startsWith('View repository: ')), 'work project links have contextual names', JSON.stringify(workStructure.links));
 
+  const selectedProducts = await page.evaluate(() => [...document.querySelectorAll('[aria-labelledby=other-projects-heading] .selected-product')].map(product => ({
+    name: product.querySelector('h3')?.textContent?.trim(),
+    href: product.querySelector('.product-link')?.getAttribute('href') ?? null,
+    status: product.querySelector('.product-status')?.textContent?.trim() ?? null,
+    image: product.querySelector('img')?.getAttribute('src'),
+  })));
+  check(JSON.stringify(selectedProducts.map(p => [p.name, p.href, p.status])) === JSON.stringify([
+    ['Passal', 'https://passal.app/', null],
+    ['Leasekite', null, 'Work in progress'],
+    ['Lockfield', 'https://lockfield.co/', null],
+  ]), 'secondary projects have exact site links and honest Leasekite status', JSON.stringify(selectedProducts));
+  check(selectedProducts.every(p => p.image?.startsWith('/images/selected-work/')), 'secondary projects use their existing screenshots');
+
+  const featured = page.locator('[aria-labelledby=other-projects-heading] .featured-homebase');
+  check(await featured.getByRole('heading', { name: 'Homebase', exact: true }).isVisible(), 'Homebase is available under other projects');
+  check(await featured.evaluate(element => Boolean(element.compareDocumentPosition(element.parentElement.querySelector('.selected-products')) & Node.DOCUMENT_POSITION_FOLLOWING)), 'Homebase precedes the supporting products');
+  await featured.getByRole('link', { name: 'Read the Homebase case study', exact: true }).click();
+  await page.waitForURL(fixtureUrl('/work/homebase/'));
+  check(await page.getByRole('heading', { name: 'Homebase', exact: true }).isVisible(), 'Homebase feature opens its case study');
+  check(await page.locator('figcaption').textContent().then(text => /fictional work.*private/i.test(text)), 'Homebase preview discloses fictional work and private scope');
+  check(await page.locator('main').textContent().then(text => /Agent execution and external integrations are still being developed and verified/.test(text)), 'Homebase distinguishes current work from unfinished integrations');
+
   const mobileContext = await browser.newContext({ colorScheme: 'light', viewport: { width: 320, height: 844 } });
   const mobilePage = await observedPage(mobileContext);
   await mobilePage.goto(fixtureUrl('/'), { waitUntil: 'networkidle' });
   await loadProductPreviews(mobilePage);
-  check(await mobilePage.locator('.selected-product img').evaluateAll(images => images.length === 4 && images.every(image => /-mobile\.(webp|png)$/.test(image.currentSrc))), 'phone uses the reviewed mobile product screenshots');
+  check(await mobilePage.locator('.selected-product img').evaluateAll(images => images.length === 1 && images[0].currentSrc.endsWith('/krowbar-mobile.png')), 'phone uses the reviewed Krowbar mobile screenshot');
   const mobileHeader = await mobilePage.evaluate(() => {
     const header = document.querySelector('.masthead');
     const brand = document.querySelector('.masthead-brand');
@@ -166,12 +172,15 @@ try {
   check(!mobileHeader.overflow && mobileHeader.headerWidth <= 320, '320px masthead has no horizontal overflow', JSON.stringify(mobileHeader));
   check(mobileHeader.navCount === 5 && mobileHeader.navBox.top >= mobileHeader.rowOneBottom - 1, 'mobile masthead uses two rows with full navigation and résumé below controls', JSON.stringify(mobileHeader));
   check(JSON.stringify(await mobilePage.getByRole('navigation', { name: 'Main navigation' }).getByRole('link').allTextContents()) === JSON.stringify(['Projects', 'Experience', 'AI Workflows', 'About', 'Résumé']), 'mobile navigation names the main work and customer evidence routes');
+  await mobilePage.goto(fixtureUrl('/work/'), { waitUntil: 'networkidle' });
+  await loadProductPreviews(mobilePage);
+  check(await mobilePage.locator('[aria-labelledby=other-projects-heading] .selected-product img').evaluateAll(images => images.length === 3 && images.every(image => /-mobile\.(webp|png)$/.test(image.currentSrc))), 'phone uses the reviewed mobile screenshots for secondary projects');
   await mobilePage.goto(fixtureUrl('/ai-workflows/'), { waitUntil: 'networkidle' });
   const mobileSectionNavigation = mobilePage.getByRole('navigation', { name: 'On this page' });
   check(await mobileSectionNavigation.isVisible(), 'long AI workflow page keeps section navigation on phones');
-  await mobileSectionNavigation.getByRole('link', { name: 'Public evidence', exact: true }).click();
+  await mobileSectionNavigation.getByRole('link', { name: 'Public tools and demos', exact: true }).click();
   await mobilePage.waitForURL(fixtureUrl('/ai-workflows/#public-evidence'));
-  check(await mobilePage.getByRole('heading', { name: 'Public evidence you can inspect.', exact: true }).isVisible(), 'phone section navigation reaches public technical evidence');
+  check(await mobilePage.getByRole('heading', { name: 'Public tools and demos', exact: true }).isVisible(), 'phone section navigation reaches public technical evidence');
   check(mobileHeader.brandBox.width >= 44 && mobileHeader.brandBox.height >= 44 && mobileHeader.themeControls === 0 && mobileHeader.emailHeight >= 44 && mobileHeader.navHeights.every((height) => height >= 44), 'mobile masthead targets remain at least 44px without a theme control', JSON.stringify(mobileHeader));
   await mobileContext.close();
 

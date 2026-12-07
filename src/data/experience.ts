@@ -7,18 +7,19 @@ export type ExperienceEntry = {
   example?: { href: string; label: string };
 };
 
-/** Current resume supplied by Dave; statements are not independently verified employment records. */
 export const experienceEntries: readonly ExperienceEntry[] = [
   {
-    "dates": "Started Nov 2025",
+    "dates": "Nov 2025–Present",
     "title": "Senior Manager \u00b7 LSL, LLP",
     "line": "Led Workiva delivery for city and county finance teams. Mapped source-ledger data into financial reports and budget books, and ran user sessions and testing through client sign-off.",
     "bullets": [
       "Led Workiva delivery for city and county finance teams. Mapped source-ledger data into financial reports and budget books, and ran user sessions and testing through client sign-off.",
       "Scoped consulting engagements, prepared estimates and statements of work, responded to RFPs, and demonstrated proposed solutions to customers.",
-      "Directed AI-assisted development of Python tools that generate Workiva data links, formulas, and validation checks from client ledgers, reused across financial-reporting and budgeting engagements.",
-      "Built an internal AI-assisted cash-flow review workflow covering 11 source workpapers with 69 automated arithmetic checks, flagging discrepancies for human review. Internal LSL workflows are separate from my synthetic public demos; client changes require human review."
-    ]
+      "Built reusable Python tools that generate Workiva data links, formulas, and validation checks from client ledgers.",
+      "Built an internal cash-flow review workflow connecting 11 workpapers to 12 report sections and 1,249 financial cells, with 69 arithmetic checks and 34 source comparisons.",
+      "Architected a 264-page internal municipal budget book and contributor intake workflow across 85 budget units."
+    ],
+    "example": { "href": "/ai-workflows/#selected-work", "label": "Workiva reporting workflows and benchmark" }
   },
   {
     "dates": "Dec 2024 - Oct 2025",
@@ -33,9 +34,9 @@ export const experienceEntries: readonly ExperienceEntry[] = [
   {
     "dates": "Oct 2022 - Oct 2024",
     "title": "Solutions Architect \u00b7 Workiva",
-    "line": "Led 6-12 concurrent financial-reporting and governance, risk, and compliance implementations from customer onboarding through production use.",
+    "line": "Led 6–12 concurrent financial-reporting and governance, risk, and compliance implementations from customer onboarding through production use.",
     "bullets": [
-      "Led 6-12 concurrent financial-reporting and governance, risk, and compliance implementations from customer onboarding through production use.",
+      "Led 6–12 concurrent financial-reporting and governance, risk, and compliance implementations from customer onboarding through production use.",
       "Ran requirements workshops and translated reporting, data, and access needs into implementation designs and test plans, including API, SSO, and ERP integration requirements.",
       "Worked with Sales and Customer Success on technical evaluations and delivery handoffs. Brought recurring customer issues to Product and Engineering and developed repeatable delivery guidance."
     ]

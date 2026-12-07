@@ -1,78 +1,56 @@
+---
+lang: en-US
+---
+
 # Dave Bettner
 
-Des Moines, Iowa · Open to relocation · dbett4@gmail.com · 815.440.1756\
-[davebettner.com](https://davebettner.com/) · [LinkedIn](https://www.linkedin.com/in/dave-bettner/) · [GitHub](https://github.com/dbett4)
+<p class="headline">Enterprise Solutions Architect · Solutions Engineer · Applied AI Delivery</p>
+
+Des Moines, IA (Open to Remote & Relocation) · [dbett4@gmail.com](mailto:dbett4@gmail.com)\
+[davebettner.com](https://davebettner.com/) · [github.com/dbett4](https://github.com/dbett4) · [linkedin.com/in/dave-bettner](https://www.linkedin.com/in/dave-bettner/)
 
 ## Summary
 
-I bring 10+ years in customer delivery, including solutions architecture at Workiva, enterprise integrations, and implementation leadership. I guide finance and IT teams from discovery through go-live and adoption. I also build products, including Passal, through AI coding tools.
+10+ years delivering enterprise financial reporting and integrations. Former Workiva Solutions Architect and implementation team lead. Build AI workflows that validate reporting changes against source records and route exceptions for review.
 
 ## Experience
 
-### LSL, LLP · Senior Manager
+### LSL, LLP · Senior Manager <span>Nov 2025–Present</span>
 
-Nov 2025–Present
+- Lead Workiva financial reporting and multi-department budget book implementations for city and county finance teams, owning SOW/RFP scoping, ledger mapping, UAT, training, and client sign-off.
+- Build reusable Python tools that batch Workiva API updates and verify report outputs against source workpapers before client review.
+- Design review workflows that route reconciliation discrepancies to accounting teams before release.
 
-- Lead Workiva delivery for city and county finance teams, from source-ledger mapping and discovery through financial reports, budget books, user acceptance testing, training, and client sign-off.
-- Scope engagements, prepare estimates and statements of work, respond to RFPs, and demonstrate proposed solutions. Develop training and acceptance criteria that help client teams take ownership.
-- Build reusable Python tools that generate reporting links, formulas, and validation checks across engagements.
-- Build internal AI-assisted review workflows with source traceability and human review before client changes. One cash-flow review covered 11 source workpapers with 69 automated arithmetic checks.
+### Citrin Cooperman · Manager of Digital Services, Workiva <span>Dec 2024–Oct 2025</span>
 
-### Citrin Cooperman · Manager of Digital Services, Workiva
+- Managed a five-person Workiva implementation team, coached consultants, resolved customer escalations, and led UAT and training through go-live.
+- Delivered connected reporting with a bidirectional API integration to the customer's system of record, SSO, and an audit trail through executive sign-off.
 
-Dec 2024–Oct 2025
+### Workiva · Solutions Architect <span>Oct 2022–Oct 2024</span>
 
-- Managed a five-person Workiva implementation team. Coached consultants, resolved customer escalations, and led configuration, testing, training, and user acceptance testing through go-live.
-- Led a data-collection and reporting implementation with bidirectional API integration to the customer's system of record, SSO, and an audit trail, through executive sign-off.
+- Led 6–12 concurrent enterprise GRC and financial-reporting implementations from discovery and architecture through production rollout, spanning API, SSO, and ERP integrations.
+- Partnered with Sales and Customer Success on pre-sales technical evaluations and delivery handoffs. Translated recurring customer constraints into Product and Engineering feedback.
 
-### Workiva · Solutions Architect
+### Ambra Health · Solutions Consultant <span>Sep 2021–Oct 2022</span>
 
-Oct 2022–Oct 2024
+- Delivered medical-imaging and EHR integrations in HIPAA-controlled environments, resolving API, SFTP, webhook, and access issues with customer IT teams through go-live.
 
-- Led 6–12 concurrent governance, risk, compliance, and financial-reporting implementations from customer discovery through production use.
-- Translated reporting, data, access, and workflow requirements into implementation designs, test plans, and customer enablement, including API, SSO, and ERP integration requirements.
-- Worked with Sales and Customer Success on technical evaluations and delivery handoffs. Brought recurring customer issues and technical constraints to Product and Engineering.
+### Workiva · SEC Reporting Consultant <span>Sep 2015–Sep 2021</span>
 
-### Ambra Health · Solutions Consultant
+- Delivered SEC reporting and XBRL filings for 20+ public-company customers each quarter under regulatory deadlines.
 
-Sep 2021–Oct 2022
+## Selected Technical Work
 
-- Implemented medical-imaging and EHR workflows in HIPAA-controlled environments. Resolved API, SFTP, webhook, and access issues with customer IT teams through go-live.
-
-### Workiva · SEC Reporting Consultant
-
-Sep 2015–Sep 2021
-
-- Delivered SEC reporting and XBRL services for 20+ public-company customers each quarter. Managed review cycles, customer communication, and issue resolution under filing deadlines.
-
-<div class="page-break"></div>
-
-## Selected Projects
-
-### [Passal](https://passal.app/) · Independent product
-
-- Own product direction, interface design, and implementation through AI coding tools for a learning platform with a production web app and native iOS and Android clients.
-- Build study workflows that connect lecture sources, study choices, and practice. Project stack includes React, Next.js, TypeScript, and SQLite.
-- Built payment integration and handled iOS App Store submission, reviewer feedback, and resubmission.
-
-### [AI-assisted delivery workflows](https://davebettner.com/ai-workflows/) · Internal work at LSL
-
-- Build workflows to review source material, compare reports with source records, classify exceptions, and route discrepancies for human review before client changes.
-- Use source tracing and recorded decisions to support review, exception ownership, and recovery before customer-impacting changes.
-
-### Public agent tools
-
-- [Accounting Acceptance Lab](https://github.com/dbett4/accounting-acceptance-lab): built a Python/SQLite lab that tests accounting agents on synthetic reconciliation cases, supporting evidence, approval, and failed-write recovery.
-- [Regulated Reporting MCP](https://github.com/dbett4/regulated-reporting-mcp): built an MCP server for reporting APIs through OAuth, with caller confirmation and verification according to each tool's contract. Public demo uses mock data.
+- **[Close-Agent Stress Test](https://davebettner.com/close-agent-stress-test/)** · Browser demo of five close failures, from duplicate addbacks to stale cutoff evidence, unknown prior adjustments, and one-cent variances.
+- **[Regulated Reporting MCP](https://github.com/dbett4/regulated-reporting-mcp)** · Python/OAuth MCP server for caller-confirmed reporting writes with post-write read-back.
+- **[Accounting Acceptance Lab](https://github.com/dbett4/accounting-acceptance-lab)** · Python/SQLite harness for source-linked accrual tie-outs, approval boundaries, and idempotent write recovery.
 
 ## Skills
 
-**Solutions:** technical discovery, demos and technical evaluations, solution design, API and ERP integration requirements, user acceptance testing, go-live, customer enablement, executive stakeholder communication.
+**Enterprise Delivery** · Solutions architecture, pre-sales discovery and demos, API/SSO/ERP integrations, SOW/RFP scoping, UAT, go-live, team leadership
 
-**Build:** Python, SQL/SQLite, REST APIs, OAuth/SSO, MCP, React, Next.js, TypeScript, HTML/CSS/JavaScript, web and native app delivery, Docker Compose, Git, and GitHub Actions.
-
-**AI workflows:** daily product development through T3 Code, Codex, and Claude Code; source-based review workflows; evaluation harnesses; human review and failed-write recovery.
+**Engineering & AI** · Python, SQL/SQLite, TypeScript, REST APIs, OAuth2/SAML/SSO, MCP, LLM tool calling and evaluation harnesses, Docker, Git/GitHub Actions
 
 ## Education
 
-**Iowa State University** · Master of Accounting, 2017 · B.S. Accounting, 2016
+**Iowa State University** · Master of Accounting (2017) · B.S. Accounting (2016)

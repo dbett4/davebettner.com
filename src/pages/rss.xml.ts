@@ -5,8 +5,8 @@ import { siteUrl } from '../data/seo';
 export async function GET() {
   const notes = await getPublishedNotes();
   return rss({
-    title: 'Dave Bettner’s build notes',
-    description: 'Notes from building Homebase, Krowbar, and AI workflows.',
+    title: "Dave Bettner's writing",
+    description: 'Build notes on AI workflows and software, plus Workiva guides cross-posted from Lockfield.',
     site: siteUrl,
     items: notes.map(note => ({
       title: note.data.title,

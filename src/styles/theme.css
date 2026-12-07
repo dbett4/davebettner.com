@@ -12,7 +12,7 @@
   --surface: #f8f9fb;
   --surface-raised: #f4f6f8;
   --text: #181b20;
-  --secondary: #5d626c;
+  --secondary: #555b66;
   --border: #e3e6eb;
   --accent: #181b20;
   --accent-contrast: #ffffff;
@@ -21,6 +21,7 @@
   --duration-ui: 180ms;
   --ease-out: cubic-bezier(.23, 1, .32, 1);
   --font-sans: 'Manrope', Arial, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 }
 
 html {

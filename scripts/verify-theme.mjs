@@ -8,7 +8,7 @@ const base = process.env.SITE_URL;
 assert.ok(/^https?:\/\//.test(base || ''), 'Set SITE_URL to the actual served site.');
 const out = resolve(process.env.THEME_OUT || 'node_modules/.cache/theme-review');
 await mkdir(out, { recursive: true });
-const routes = ['/', '/experience/', '/experience/connected-reporting/', '/work/', '/fit/', '/ai-workflows/', '/about/', '/404.html',
+const routes = ['/', '/notes/', '/experience/', '/experience/connected-reporting/', '/work/', '/fit/', '/ai-workflows/', '/about/', '/404.html',
   '/work/accounting-acceptance-lab/', '/work/regulated-reporting-mcp/', '/work/hermes-deployment-lab/',
   '/work/dedup-readback-bridge/', '/work/hermes-field-kit/', '/work/wingman/', '/work/agent-operating-system/'];
 const axeSource = await readFile(resolve('node_modules/axe-core/axe.min.js'), 'utf8');
@@ -49,7 +49,7 @@ try {
       await context.addInitScript(() => localStorage.setItem('db-theme', 'dark'));
       const page = await observedPage(context);
       for (const route of routes) {
-        const response = await page.goto(new URL(route, base).href, { waitUntil: 'networkidle' });
+        const response = await page.goto(new URL(route, base).href, { waitUntil: 'load' });
         check(response?.ok() || (route === '/404.html' && response?.status() === 404), `${os}/${width} ${route}: serves page`);
         await page.evaluate(() => document.fonts.ready);
         // Below-fold product previews load lazily. Reach them as a visitor would
@@ -80,11 +80,11 @@ try {
           screenshotPaths.push(file);
         }
       }
-      await page.goto(new URL('/', base).href, { waitUntil: 'networkidle' });
+      await page.goto(new URL('/', base).href, { waitUntil: 'load' });
       await page.getByRole('link', { name: 'Experience', exact: true }).first().click();
       await page.waitForURL(url => url.pathname === '/experience/');
       lightCheck(await state(page), `${os}/${width}: real navigation`);
-      await page.reload({ waitUntil: 'networkidle' });
+      await page.reload({ waitUntil: 'load' });
       lightCheck(await state(page), `${os}/${width}: reload`);
       await page.emulateMedia({ colorScheme: os === 'light' ? 'dark' : 'light' });
       lightCheck(await state(page), `${os}/${width}: changed OS preference`);
@@ -98,10 +98,10 @@ try {
     });
     const page = await observedPage(context);
     for (const route of routes) {
-      await page.goto(new URL(route, base).href, { waitUntil: 'networkidle' });
+      await page.goto(new URL(route, base).href, { waitUntil: 'load' });
       lightCheck(await state(page), `${javaScriptEnabled ? 'blocked storage' : 'no JS'} ${route}`);
     }
-    await page.goto(new URL('/', base).href, { waitUntil: 'networkidle' });
+    await page.goto(new URL('/', base).href, { waitUntil: 'load' });
     check(await page.evaluate(() => document.getAnimations().every(a => a.playState !== 'running')), 'reduced motion has no running animations');
     check(await page.locator('main').isVisible(), 'fallback content stays visible');
     await context.close();

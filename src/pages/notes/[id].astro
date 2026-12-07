@@ -12,24 +12,39 @@ const { note } = Astro.props;
 const { Content } = await render(note);
 const project = noteProjects[note.data.project];
 const articleSchema = {
-  '@context': 'https://schema.org', '@type': 'BlogPosting',
-  headline: note.data.title, description: note.data.description,
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: note.data.title,
+  description: note.data.description,
   datePublished: note.data.date.toISOString(),
   url: `${siteUrl}/notes/${note.id}/`,
   author: { '@id': `${siteUrl}/#person` },
   isPartOf: { '@id': `${siteUrl}/#website` },
+  ...(note.data.crosspost ? { isBasedOn: note.data.crosspost.url } : {}),
 };
 ---
-<Profile title={`${note.data.title} — Dave Bettner`} description={note.data.description} page="notes">
+<Profile title={`${note.data.title} | Dave Bettner`} description={note.data.description} page="notes" canonicalUrl={note.data.crosspost?.url}>
   <article>
     <header class="writing-intro writing-wrap">
       <h1>{note.data.title}</h1>
       <p class="lead">{note.data.description}</p>
-      <div class="note-meta"><time datetime={note.data.date.toISOString().slice(0, 10)}>{formatNoteDate(note.data.date)}</time><a href={project.href}>{project.name}</a></div>
+      <div class="note-meta">
+        <time datetime={note.data.date.toISOString().slice(0, 10)}>{formatNoteDate(note.data.date)}</time>
+        <a href={project.href}>{project.name}</a>
+      </div>
+      {note.data.crosspost && (
+        <p class="crosspost-note">
+          Originally published on <a href={note.data.crosspost.url}>{note.data.crosspost.publication}</a>.
+        </p>
+      )}
     </header>
     <div class="writing-body writing-wrap">
       <Content />
-      <nav class="case-links" aria-label="More build notes"><a href="/notes/">All build notes</a><a href="/rss.xml">Follow via RSS</a><a href="mailto:dbett4@gmail.com">Email me about this note</a></nav>
+      <nav class="case-links" aria-label="More writing">
+        <a href="/notes/">All writing</a>
+        <a href="/rss.xml">Follow via RSS</a>
+        <a href="mailto:dbett4@gmail.com">Email me about this post</a>
+      </nav>
     </div>
   </article>
   <script is:inline type="application/ld+json" set:html={JSON.stringify(articleSchema)} />

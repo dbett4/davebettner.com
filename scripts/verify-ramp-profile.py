@@ -26,7 +26,7 @@ try:
   for width in [1440,768,390,320]:
    page.set_viewport_size({'width':width,'height':950 if width==1440 else 844})
    for route in routes:
-    res=page.goto(base+route,wait_until='networkidle');assert res and res.status==200,route
+    res=page.goto(base+route,wait_until='load');assert res and res.status==200,route
     page.evaluate('document.fonts.ready')
     assert page.evaluate("getComputedStyle(document.body).fontFamily.includes('Manrope') && Array.from(document.fonts).some(f=>f.family.includes('Manrope') && f.status==='loaded')"),(route,width,'Manrope font not loaded')
     for image in page.locator('img').all():

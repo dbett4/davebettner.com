@@ -1,7 +1,7 @@
 import { githubUrl, linkedinUrl } from './site-links';
 export const siteUrl = 'https://davebettner.com';
 export const siteTitle = 'Dave Bettner | AI Tools & Agent Workflows';
-export const siteDescription = 'Dave Bettner builds AI tools and agent workflows, drawing on 10+ years in enterprise software and customer delivery, including Workiva implementation and team leadership.';
+export const siteDescription = 'Dave Bettner builds AI tools and agent workflows for finance, reporting, and business operations, grounded in a decade of enterprise Workiva delivery.';
 export const identitySeoLead = siteDescription;
 export const personSchema = {
  '@type': 'Person',

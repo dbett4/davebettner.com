@@ -1,44 +1,64 @@
 ---
 import Profile from '../../layouts/Profile.astro';
-const description = 'Homebase is a private operating workspace connecting client relationships, projects, content, and agent work across a founder’s five businesses.';
+const description = "Homebase is a private operating workspace connecting client relationships, projects, content, and agent work across a founder's five businesses.";
 ---
-<Profile title="Homebase — Dave Bettner" description={description} page="work">
+<Profile title="Homebase | Dave Bettner" description={description} page="work">
   <section class="page-intro wrap">
     <h1>Homebase</h1>
     <p class="lead">{description}</p>
   </section>
   <figure class="wrap project-preview">
-    <picture>
-      <source media="(max-width: 700px)" srcset="/images/selected-work/homebase-mobile.webp" width="780" height="1800" />
-      <img src="/images/selected-work/homebase-desktop.webp" alt="Homebase Work view in a sandbox with fictional projects, owners, and review steps." width="1440" height="1000" decoding="async" />
-    </picture>
+    <div class="project-preview-frame">
+      <picture>
+        <source media="(max-width: 700px)" srcset="/images/selected-work/homebase-mobile.webp" width="780" height="1000" />
+        <img src="/images/selected-work/homebase-desktop.webp" alt="Homebase Work view in a sandbox with fictional projects, owners, and review steps." width="2560" height="1600" decoding="async" />
+      </picture>
+    </div>
     <figcaption>Sandbox capture with fictional work. The business workspace is private.</figcaption>
   </figure>
   <section class="paper">
     <div class="section wrap">
       <div class="case-prose">
         <h2>The problem</h2>
-        <p>A founder running agency services, digital products, a membership, apparel, and a personal brand needs to keep track of different customers, deadlines, and delivery requirements. Context is spread across conversations, files, and specialized tools. Someone still has to connect a promise to the work and follow it through.</p>
-        <h2>What I’m building</h2>
-        <p>Homebase brings that work into one operating workspace. Client and contact records sit alongside projects, content planning, assets, and agent assignments. Work has an owner, review steps, and links to the records it depends on. Each business keeps its own context.</p>
-        <p>The goal is to let agents carry routine work forward while owners handle the decisions that need their judgment. A draft, an approval, and an actual delivery remain distinct so a finished task does not automatically stand in for a customer receiving the result.</p>
+        <p>A founder running agency services, digital products, a membership, apparel, and a personal brand has to track different customers, deadlines, and delivery requirements at the same time. Context scatters across conversations, files, and specialized tools, while someone still has to connect each promise to finished work.</p>
+        <h2>What I'm building</h2>
+        <p>Homebase brings that work into one operating workspace. Client and contact records sit beside projects, content planning, assets, and agent assignments. Each piece of work keeps its owner, review steps, and linked records inside its own business context.</p>
+        <p>Agents carry routine work forward while owners handle decisions that need judgment. A draft, an approval, and an actual delivery stay distinct so a completed task never stands in for a customer receiving the result.</p>
         <h2>My role</h2>
-        <p>Homebase is my main project. I own product direction, workflow and interface design, and implementation through AI coding tools. I translate operating needs into connected records and usable screens, test the workflows, and carry changes through integration and deployment.</p>
+        <p>Homebase is my main project. I design the data model, workflows, and interface, and build the application through AI coding tools from local prototypes through integration and deployment.</p>
         <h2>What exists today</h2>
-        <p>The application includes daily work and project tracking, CRM and client records, a content library and calendar, assets, and records for agent assignments and review. Saved workspace revisions and export support recovery. The implementation uses React, TypeScript, and SQLite.</p>
+        <p>The application includes daily work and project tracking, CRM and client records, a content library and calendar, assets, and records for agent assignments and review. Saved workspace revisions and exports support recovery. The stack uses React, TypeScript, and SQLite.</p>
         <p>It is a private application in active development. Agent execution and external integrations are still being developed and verified.</p>
-        <div class="case-links"><a href="/notes/homebase-promises/">Why I’m building Homebase around a promise</a><a href="/now/">Current focus</a><a href="/work/">All projects</a></div>
+        <div class="case-links"><a href="/notes/homebase-promises/">Why I'm building Homebase around a promise</a><a href="/notes/why-agent-workflows-fail-at-handoff/">Why agent workflows fail at handoff</a><a href="/now/">Current focus</a><a href="/work/">All projects</a></div>
       </div>
     </div>
   </section>
 </Profile>
 <style>
   .project-preview { margin-bottom: 48px; }
-  .project-preview picture { display: block; overflow: hidden; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
-  .project-preview img { width: 100%; height: auto; }
+  .project-preview-frame {
+    padding: 10px;
+    background: var(--surface-raised);
+    border: 1px solid rgba(24, 27, 32, 0.08);
+    border-radius: 12px;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 12px 28px -12px rgba(16, 24, 40, 0.12);
+  }
+  .project-preview picture {
+    display: block;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border: 1px solid rgba(24, 27, 32, 0.06);
+    border-radius: 6px;
+    background: var(--page);
+  }
+  .project-preview img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
   figcaption { margin-top: 12px; color: var(--secondary); font-size: 13px; line-height: 1.6; }
   .case-prose { max-width: 760px; }
   .case-prose h2 { margin-bottom: 12px; font-size: 26px; line-height: 1.3; }
   .case-prose h2:not(:first-child) { margin-top: 36px; }
   .case-prose p + p { margin-top: 16px; }
+  @media (max-width: 700px) {
+    .project-preview-frame { padding: 8px; border-radius: 10px; }
+    .project-preview picture { aspect-ratio: 39 / 50; border-radius: 5px; }
+  }
 </style>

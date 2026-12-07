@@ -3,12 +3,19 @@ import '../styles/theme.css';
 import '../styles/profile.css';
 
 import { siteDescription, siteTitle, siteUrl, personSchema, websiteSchema, createPageSchema } from '../data/seo';
-const {title=siteTitle, description=siteDescription, page='home', footerMessage}=Astro.props;
-const canonical=new URL(Astro.url.pathname, siteUrl).href;
-const isProfilePage=page === 'about';
-const pageSchema=createPageSchema({ title, description, url: canonical, isProfile: isProfilePage });
-const structuredData={ '@context': 'https://schema.org', '@graph': [personSchema, websiteSchema, pageSchema] };
-const nav=[['work','Projects','/work/'],['experience','Experience','/experience/'],['ai-workflows','AI Workflows','/ai-workflows/'],['about','About','/about/'],['resume','Résumé','/dave-bettner-resume.pdf']];
+const { title = siteTitle, description = siteDescription, page = 'home', footerMessage, canonicalUrl } = Astro.props;
+const pageUrl = new URL(Astro.url.pathname, siteUrl).href;
+const canonical = canonicalUrl || pageUrl;
+const isProfilePage = page === 'about';
+const pageSchema = createPageSchema({ title, description, url: pageUrl, isProfile: isProfilePage });
+const structuredData = { '@context': 'https://schema.org', '@graph': [personSchema, websiteSchema, pageSchema] };
+const nav = [
+  ['work', 'Projects', '/work/'],
+  ['notes', 'Writing', '/notes/'],
+  ['ai-workflows', 'AI Workflows', '/ai-workflows/'],
+  ['experience', 'Experience', '/experience/'],
+  ['about', 'About', '/about/'],
+];
 ---
 <!doctype html>
 <html lang="en">
@@ -21,7 +28,7 @@ const nav=[['work','Projects','/work/'],['experience','Experience','/experience/
     <meta name="theme-color" content="#ffffff" />
     <link rel="preload" href="/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="canonical" href={canonical} />
-    <link rel="alternate" type="application/rss+xml" title="Dave Bettner’s build notes" href="/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title="Dave Bettner's writing" href="/rss.xml" />
     <link rel="icon" href="/favicon.svg" />
     <meta property="og:type" content={isProfilePage ? 'profile' : 'website'} />
     <meta property="og:site_name" content="Dave Bettner" />

@@ -11,7 +11,11 @@ const Heading = headingLevel;
 <ul class="note-list">
   {notes.map(note => <li>
     <Heading><a href={`/notes/${note.id}/`}>{note.data.title}</a></Heading>
-    <div class="note-meta"><time datetime={note.data.date.toISOString().slice(0, 10)}>{formatNoteDate(note.data.date)}</time><span>{noteProjects[note.data.project].name}</span></div>
+    <div class="note-meta">
+      <time datetime={note.data.date.toISOString().slice(0, 10)}>{formatNoteDate(note.data.date)}</time>
+      <span>{noteProjects[note.data.project].name}</span>
+      {note.data.crosspost && <span class="note-crosspost">Cross-post</span>}
+    </div>
     <p>{note.data.description}</p>
   </li>)}
 </ul>

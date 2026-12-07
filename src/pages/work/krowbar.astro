@@ -2,7 +2,7 @@
 import Profile from '../../layouts/Profile.astro';
 const description = 'A project workspace that helps people and AI assistants pick up work without rebuilding its context. The first integration supports Workiva reporting.';
 ---
-<Profile title="Krowbar — Dave Bettner" description={description} page="work">
+<Profile title="Krowbar | Dave Bettner" description={description} page="work">
   <section class="page-intro wrap">
     <h1>Krowbar</h1>
     <p class="lead">{description}</p>
@@ -12,10 +12,12 @@ const description = 'A project workspace that helps people and AI assistants pic
     </div>
   </section>
   <figure class="wrap project-preview">
-    <picture>
-      <source media="(max-width: 700px)" srcset="/images/selected-work/krowbar-mobile.png" width="375" height="900" />
-      <img src="/images/selected-work/krowbar-desktop.png" alt="Krowbar demo workspace with fictional reporting engagements and work awaiting review." width="1440" height="900" decoding="async" />
-    </picture>
+    <div class="project-preview-frame">
+      <picture>
+        <source media="(max-width: 700px)" srcset="/images/selected-work/krowbar-mobile.webp" width="780" height="1000" />
+        <img src="/images/selected-work/krowbar-desktop.webp" alt="Krowbar demo workspace with fictional reporting engagements and work awaiting review." width="2560" height="1600" decoding="async" />
+      </picture>
+    </div>
   </figure>
   <section class="paper">
     <div class="section wrap">
@@ -23,21 +25,43 @@ const description = 'A project workspace that helps people and AI assistants pic
         <h2>The problem</h2>
         <p>Reporting handoffs often leave the next owner reconstructing what is finished and what still needs attention.</p>
         <h2>What I built</h2>
-        <p>I built Krowbar to keep that context with the project. The workspace puts work needing judgment beside the record of reviewed changes. An update starts as a draft; its predicted results and recorded outcome stay available for review.</p>
-        <h2>My role</h2>
-        <p>I own product direction, interface design, and implementation through AI coding tools. My reporting-delivery experience shaped the review workflow: proposed changes show their expected results before they run, with a record of what happened and a way to undo them.</p>
+        <p>I built Krowbar to keep that context attached to the project. The workspace places items needing judgment beside the record of reviewed changes. Every update starts as a draft, and its predicted results and recorded outcome stay available for review.</p>
+        <h2>Review controls</h2>
+        <p>Years of reporting delivery shaped the review workflow. Proposed changes show expected results before running, write a record of what changed, and keep an undo path when a reviewer needs to step back.</p>
         <h2>What you can try</h2>
-        <p>The public demo uses fictional engagements and simulated updates. Visitors can inspect example work and try a proposed update, including its undo. The working engagement console remains private.</p>
-        <div class="case-links"><a href="https://krowbar.app/">Open the interactive demo</a><a href="/notes/project-context/">Read the note on project context</a></div>
+        <p>The public demo uses fictional engagements and simulated updates. Visitors can inspect example work and test a proposed update, including its undo. The working engagement console remains private.</p>
+        <div class="case-links">
+          <a href="https://krowbar.app/">Open the interactive demo</a>
+          <a href="/notes/preview-before-apply-in-krowbar/">Preview before apply in Krowbar</a>
+          <a href="/notes/project-context/">Read the note on project context</a>
+        </div>
       </div>
     </div>
   </section>
 </Profile>
 <style>
   .project-preview { margin-bottom: 48px; }
-  .project-preview picture { display: block; overflow: hidden; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
-  .project-preview img { width: 100%; height: auto; }
+  .project-preview-frame {
+    padding: 10px;
+    background: var(--surface-raised);
+    border: 1px solid rgba(24, 27, 32, 0.08);
+    border-radius: 12px;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 12px 28px -12px rgba(16, 24, 40, 0.12);
+  }
+  .project-preview picture {
+    display: block;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border: 1px solid rgba(24, 27, 32, 0.06);
+    border-radius: 6px;
+    background: var(--page);
+  }
+  .project-preview img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
   .case-prose { max-width: 760px; }
   .case-prose h2 { margin-bottom: 12px; font-size: 26px; line-height: 1.3; }
   .case-prose h2:not(:first-child) { margin-top: 36px; }
+  @media (max-width: 700px) {
+    .project-preview-frame { padding: 8px; border-radius: 10px; }
+    .project-preview picture { aspect-ratio: 39 / 50; border-radius: 5px; }
+  }
 </style>

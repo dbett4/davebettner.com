@@ -33,7 +33,7 @@ const observedPage = async (context) => {
   return page;
 };
 const loadProductPreviews = async page => {
-  for (const image of await page.locator('.selected-product img').all()) {
+  for (const image of await page.locator('.selected-product img, .featured-homebase img').all()) {
     await image.scrollIntoViewIfNeeded();
     await image.evaluate(element => element.decode());
   }
@@ -52,11 +52,12 @@ try {
   ).violations);
   check(axeViolations.length === 0, 'homepage has no axe violations', JSON.stringify(axeViolations.map((violation) => violation.id)));
 
-  const explore = page.getByRole('link', { name: 'View selected work', exact: true });
+  const explore = page.getByRole('link', { name: 'View projects', exact: true });
   check(await explore.getAttribute('href') === '#selected-work', 'primary action targets the selected products');
   await explore.click();
   await page.waitForURL(fixtureUrl('/#selected-work'));
   check(await page.locator('#selected-work').isVisible(), 'primary action reaches the selected work');
+
   await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Experience', exact: true }).click();
   await page.waitForURL(fixtureUrl('/experience/'));
   const careerTimeline = page.locator('.timeline');
@@ -68,8 +69,12 @@ try {
   check(await page.locator('.story-brief').textContent().then(text => /Client identity and implementation materials are not public/.test(text)), 'customer case keeps the client privacy disclosure');
 
   await page.goto(fixtureUrl('/'), { waitUntil: 'networkidle' });
-  const roleTarget = page.getByText(/targeting forward deployed engineering and adjacent customer-facing technical roles/i);
-  check(await roleTarget.isVisible(), 'homepage names the target role in the hero');
+  const heroLede = page.getByText(/Practical software and agent workflows for finance, reporting, and business operations/i);
+  check(await heroLede.isVisible(), 'homepage hero shows concise builder positioning');
+  await page.getByRole('link', { name: 'Read writing', exact: true }).click();
+  await page.waitForURL(fixtureUrl('/notes/'));
+  check(await page.locator('.masthead a[aria-current="page"]').innerText() === 'Writing', 'Writing has its own active navigation state');
+
   await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'AI Workflows', exact: true }).click();
   await page.waitForURL(fixtureUrl('/ai-workflows/'));
   check(await page.locator('.masthead a[aria-current="page"]').innerText() === 'AI Workflows', 'AI Workflows has its own active navigation state');
@@ -95,12 +100,12 @@ try {
     image: product.querySelector('img')?.getAttribute('src'),
   })));
   check(JSON.stringify(selectedProducts.map(p => [p.name, p.href, p.status])) === JSON.stringify([
+    ['Krowbar', 'https://krowbar.app/', null],
     ['Passal', 'https://passal.app/', null],
     ['Leasekite', null, 'Work in progress'],
-    ['Krowbar', 'https://krowbar.app/', null],
     ['Lockfield', 'https://lockfield.co/', null],
   ]), 'selected products have exact site links and honest Leasekite status', JSON.stringify(selectedProducts));
-  check(selectedProducts.every(p => p.image?.startsWith('/images/selected-work/')), 'selected products use their existing screenshots');
+  check(selectedProducts.every(p => p.image?.startsWith('/images/selected-work/') && p.image.endsWith('-desktop.webp')), 'selected products use webp desktop screenshots', JSON.stringify(selectedProducts));
 
   const featured = page.locator('#selected-work .featured-homebase');
   check(await featured.getByRole('heading', { name: 'Homebase', exact: true }).isVisible(), 'Homebase leads selected work');
@@ -112,14 +117,16 @@ try {
   check(await page.locator('main').textContent().then(text => /Agent execution and external integrations are still being developed and verified/.test(text)), 'Homebase distinguishes current work from unfinished integrations');
   await page.goto(fixtureUrl('/'), { waitUntil: 'networkidle' });
 
-  const desktopNames = await page.evaluate(() => [...document.querySelectorAll('.technical-work .project')].map((project) => ({
+  const desktopTools = await page.evaluate(() => [...document.querySelectorAll('.tools-grid .technical-tool')].map((project) => ({
     name: project.querySelector('h3 a')?.textContent?.trim(),
     nameHref: project.querySelector('h3 a')?.getAttribute('href'),
     aboutLabel: project.querySelector('a[aria-label^="About "]')?.getAttribute('aria-label'),
     repositoryLabel: project.querySelector('a[href^="https://github.com/"]')?.getAttribute('aria-label'),
   })));
-  check(desktopNames.length === 2, 'homepage retains two technical tools', JSON.stringify(desktopNames));
-  check(desktopNames.every((project) => project.name && project.nameHref?.startsWith('/work/') && project.aboutLabel?.startsWith('About the project: ') && project.repositoryLabel?.startsWith('View repository: ')), 'homepage project links have contextual names', JSON.stringify(desktopNames));
+  check(desktopTools.length === 2, 'homepage retains two technical tools', JSON.stringify(desktopTools));
+  check(desktopTools.every((project) => project.name && project.nameHref?.startsWith('/work/') && project.aboutLabel?.startsWith('About the project: ') && project.repositoryLabel?.startsWith('View repository: ')), 'homepage project links have contextual names', JSON.stringify(desktopTools));
+  const walkthroughs = await page.evaluate(() => [...document.querySelectorAll('.tools-grid .walkthrough-card h3 a')].map(link => link.getAttribute('href')));
+  check(JSON.stringify(walkthroughs) === JSON.stringify(['/learn/verify-an-ai-update/', '/ai-workflows/']), 'homepage retains both technical walkthroughs', JSON.stringify(walkthroughs));
 
   await page.goto(fixtureUrl('/work/'), { waitUntil: 'networkidle' });
   const workStructure = await page.evaluate(() => ({
@@ -142,7 +149,7 @@ try {
   const mobilePage = await observedPage(mobileContext);
   await mobilePage.goto(fixtureUrl('/'), { waitUntil: 'networkidle' });
   await loadProductPreviews(mobilePage);
-  check(await mobilePage.locator('.selected-product img').evaluateAll(images => images.length === 4 && images.every(image => /-mobile\.(webp|png)$/.test(image.currentSrc))), 'phone uses the reviewed mobile product screenshots');
+  check(await mobilePage.locator('.selected-product img').evaluateAll(images => images.length === 4 && images.every(image => image.currentSrc.endsWith('-mobile.webp'))), 'phone uses the mobile webp product screenshots');
   const mobileHeader = await mobilePage.evaluate(() => {
     const header = document.querySelector('.masthead');
     const brand = document.querySelector('.masthead-brand');
@@ -164,8 +171,8 @@ try {
     };
   });
   check(!mobileHeader.overflow && mobileHeader.headerWidth <= 320, '320px masthead has no horizontal overflow', JSON.stringify(mobileHeader));
-  check(mobileHeader.navCount === 5 && mobileHeader.navBox.top >= mobileHeader.rowOneBottom - 1, 'mobile masthead uses two rows with full navigation and résumé below controls', JSON.stringify(mobileHeader));
-  check(JSON.stringify(await mobilePage.getByRole('navigation', { name: 'Main navigation' }).getByRole('link').allTextContents()) === JSON.stringify(['Projects', 'Experience', 'AI Workflows', 'About', 'Résumé']), 'mobile navigation names the main work and customer evidence routes');
+  check(mobileHeader.navCount === 5 && mobileHeader.navBox.top >= mobileHeader.rowOneBottom - 1, 'mobile masthead uses two rows with full navigation below controls', JSON.stringify(mobileHeader));
+  check(JSON.stringify(await mobilePage.getByRole('navigation', { name: 'Main navigation' }).getByRole('link').allTextContents()) === JSON.stringify(['Projects', 'Writing', 'AI Workflows', 'Experience', 'About']), 'mobile navigation names the main routes');
   await mobilePage.goto(fixtureUrl('/ai-workflows/'), { waitUntil: 'networkidle' });
   const mobileSectionNavigation = mobilePage.getByRole('navigation', { name: 'On this page' });
   check(await mobileSectionNavigation.isVisible(), 'long AI workflow page keeps section navigation on phones');

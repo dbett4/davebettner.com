@@ -33,9 +33,9 @@ export const experienceEntries: readonly ExperienceEntry[] = [
   {
     "dates": "Oct 2022 - Oct 2024",
     "title": "Solutions Architect \u00b7 Workiva",
-    "line": "Led 6-12 concurrent financial-reporting and governance, risk, and compliance implementations from customer onboarding through production use.",
+    "line": "Led enterprise financial-reporting and governance, risk, and compliance implementations from customer onboarding through production use.",
     "bullets": [
-      "Led 6-12 concurrent financial-reporting and governance, risk, and compliance implementations from customer onboarding through production use.",
+      "Led enterprise financial-reporting and governance, risk, and compliance implementations from customer onboarding through production use.",
       "Ran requirements workshops and translated reporting, data, and access needs into implementation designs and test plans, including API, SSO, and ERP integration requirements.",
       "Worked with Sales and Customer Success on technical evaluations and delivery handoffs. Brought recurring customer issues to Product and Engineering and developed repeatable delivery guidance."
     ]

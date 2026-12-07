@@ -24,6 +24,9 @@ Technical walkthroughs add inspectable product education to that positioning.
 Reuse the existing project rows and prose for lessons. Interactive teaching
 examples use labeled native controls, visible source and result tables, and
 plain status text. Fictional data and local execution are stated beside the demo.
+The Close-Agent Stress Test leads the homepage's selected work and uses a native
+case picker, source table, and plain-text results. Its HTML includes all five
+worked examples so the workpapers and decisions are available without JavaScript.
 Build notes and a dated Now page make current work and the reasoning behind it
 discoverable. The homepage keeps Homebase first and replaces
 the repeated business-workflow summary with recent build notes. Notes use the

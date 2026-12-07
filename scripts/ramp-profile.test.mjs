@@ -18,6 +18,8 @@ test('public identity leads with enterprise delivery and AI workflows while reta
   assert.match(mainNav, />AI Workflows<\/a>/);
   assert.doesNotMatch(mainNav, />Notes<\/a>|>Now<\/a>/);
   const selectedWork = home.slice(home.indexOf('id="selected-work"'), home.indexOf('id="building"'));
+  assert.match(selectedWork, /href="\/close-agent-stress-test\/"[^>]*>Close-Agent Stress Test/);
+  assert.doesNotMatch(home, /58\.3|13\.4 seconds|110 to 24|48 checks|1,249/);
   assert.match(selectedWork, /Workiva reporting automation/);
   assert.match(selectedWork, /Connected-reporting implementation/);
   assert.match(selectedWork, /Regulated Reporting MCP/);

@@ -1,12 +1,12 @@
 {
   "source": "resume/dave-bettner-ai-workflows.md",
-  "sourceSha256": "a7011e96707209e416dab821e67f569a90c4ddaccfefed37ce0fc2214a164c8e",
+  "sourceSha256": "91bc8d49032187ff1a2f9d6ca04c43b62ef14481050a36eb1a39786d04ea3a54",
   "html": "resume/dave-bettner-ai-workflows.html",
-  "htmlSha256": "9473dd2d4500f1f12472a879d6a5ad88bf0b1ae37fa428f58a4ac395d13497c8",
+  "htmlSha256": "98b7aa2b0ae8fb9a8e738d5392df95419e869b4b7fe33227aa1b6b062b3109c4",
   "css": "resume/ai-workflows.css",
-  "cssSha256": "141b6b4e1bea8fbbfff582ab59cb6ba2b06faf9034fe7104a57d8d7e3f38ee35",
+  "cssSha256": "4750826de428b3b401f50214940f5c114b2cc3bc069c1da51c3114572a668d91",
   "font": "public/fonts/manrope.woff2",
   "fontSha256": "a30ddcd349703aff7464c34bef3fffdff405ee50c113440d7c8693c02d210972",
   "pdf": "resume/dave-bettner-ai-workflows.pdf",
-  "pdfSha256": "09100feee0f5bf02b5baa20866cb83198a4be17235633de15784b1a6e3218b5d"
+  "pdfSha256": "a9ed4f70de9934afe24d0c305d4d46bd88a1268f8bde4c964ef41270a2d2a95a"
 }

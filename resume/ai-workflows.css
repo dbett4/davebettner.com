@@ -19,6 +19,12 @@ ul { margin: 0; padding-left: 15px; }
 li { margin-bottom: 2px; break-inside: avoid; }
 h1, h2 { break-after: avoid; }
 
+@media print {
+  body { line-height: 1.27; }
+  h2 { margin: 8px 0 4px; padding-top: 4px; }
+  h3 { margin-top: 6px; }
+}
+
 @media screen {
   body { max-width: 8.5in; margin: 24px auto; padding: .45in .55in; }
   a { text-decoration: underline; text-underline-offset: 2px; }

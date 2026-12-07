@@ -3,90 +3,82 @@ import Profile from '../layouts/Profile.astro';
 import WorkstationMedia from '../components/WorkstationMedia.astro';
 import SelectedProducts from '../components/SelectedProducts.astro';
 import NoteList from '../components/NoteList.astro';
+import { reportingTools } from '../data/profile-projects';
+import { profileHeadline } from '../data/seo';
 import { getPublishedNotes } from '../lib/notes';
 import '../styles/workstation.css';
 import '../styles/notes.css';
 const notes = (await getPublishedNotes()).slice(0, 3);
 ---
-<Profile page="home" footerMessage={{title: 'Get in touch', body: 'I’m looking for my next role building AI tools and agent workflows, drawing on accounting and enterprise implementation. Based in Des Moines.'}}>
+<Profile page="home" footerMessage={{title: 'Get in touch', body: 'I’m open to roles in enterprise architecture, solutions engineering, deployment strategy, and applied AI delivery. Based in Des Moines.'}}>
   <section class="hero wrap">
     <div>
-      <h1>I build AI tools and agent workflows.</h1>
-      <p class="lede">I’m targeting forward deployed engineering and adjacent customer-facing technical roles. I bring 10+ years in enterprise software and customer delivery, including leading 6–12 concurrent Workiva implementations and managing a five-person implementation team.</p>
+      <h1>{profileHeadline}</h1>
+      <p class="lede">I bring 10+ years of customer delivery experience in financial reporting and enterprise software. I lead integrations from discovery through go-live and build AI workflows that finance teams can verify against their source records.</p>
       <div class="actions">
         <a class="button" href="#selected-work">View selected work</a>
+        <a href="/dave-bettner-resume.pdf" download>Download résumé</a>
       </div>
     </div>
     <div class="scene-wrap"><WorkstationMedia /></div>
   </section>
   <section id="selected-work" class="section selected-work wrap">
     <h2>Selected work</h2>
+    <div class="background-tools">
+      <div class="projects experience">
+        <article class="project">
+          <div>
+            <h3><a href="/ai-workflows/#selected-work">Workiva reporting automation</a></h3>
+            <p>In a matched update-and-validation run, batching helped cut runtime by 77% (58.3 to 13.4 seconds) and API requests by 78% (110 to 24). Both runs completed all 48 checks.</p>
+          </div>
+          <div><a href="/ai-workflows/#selected-work">See the benchmark and reporting workflows</a></div>
+        </article>
+        <article class="project">
+          <div>
+            <h3><a href="/experience/connected-reporting/">Connected-reporting implementation</a></h3>
+            <p>I led a Workiva implementation with a bidirectional API integration, single sign-on, and an audit trail through go-live and executive sign-off.</p>
+          </div>
+          <div><a href="/experience/connected-reporting/">Read the implementation case study</a></div>
+        </article>
+      </div>
+      <div class="projects technical-work">
+        {reportingTools.map(project => (
+          <article class="project">
+            <div>
+              <h3><a href={`/work/${project.id}/`}>{project.name}</a></h3>
+              <p>{project.summary}</p>
+            </div>
+            <div>
+              <a href={`/work/${project.id}/`} aria-label={`About the project: ${project.name}`}>Details</a>
+              <a href={project.repo} aria-label={`View repository: ${project.name}`}>View repository</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
     <SelectedProducts />
+    <a class="section-link" href="/work/">More projects</a>
   </section>
-  <section id="building" class="section implementation wrap">
-    <h2>How I build with AI tools</h2>
-    <p>I own product direction and implementation for Homebase, Passal, and Leasekite, working through AI coding tools. I define what each workflow needs to do, which actions need approval, and how to check the result. Codex and Claude help implement features, write tests, and review code.</p>
-    <p>In Homebase, a draft, an approval, and an actual delivery remain distinct. I design the workflow so that a completed task does not automatically count as a customer receiving the result. <a href="/work/homebase/">The Homebase case study</a> shows what exists and what is still in development.</p>
-    <p>I work in T3 Code with a VPS-hosted backend, and Hermes coordinates ongoing agent work. I publish this Astro site with <a href="https://developers.cloudflare.com/workers/">Cloudflare Workers</a> and Wrangler. GitHub keeps the source history; Playwright and axe check browser behavior and accessibility. My <a href="/notes/operating-stack/">operating stack write-up</a> explains the tools and release process.</p>
-    <div class="case-links"><a href="/notes/cloudflare-build-workflow/">How I ship this site with Cloudflare</a><a href="/fit/#building">My building approach</a><a href="/ai-workflows/#stack">AI workflows and operating stack</a><a href="/dave-bettner-resume.pdf" download>Download résumé</a></div>
+  <section class="section wrap implementation" id="building">
+    <h2>Customer delivery background</h2>
+    <p>At Workiva, I led 6–12 concurrent implementations. At Citrin Cooperman, I managed a five-person implementation team. At LSL, I led financial reporting and budgeting implementations for city and county finance teams and built Python tools for reporting links, formulas, and validation.</p>
+    <div class="case-links"><a href="/experience/">Career history</a><a href="/fit/">Delivery approach</a></div>
+  </section>
+  <section class="section wrap teaching" aria-labelledby="teaching-heading">
+    <h2 id="teaching-heading">Technical walkthrough</h2>
+    <div class="projects">
+      <article class="project">
+        <div>
+          <h3><a href="/learn/verify-an-ai-update/">How do you know an AI update worked?</a></h3>
+          <p>Try a valid update, a stale source, a wrong calculation, and a lost response. The browser checks each change against sample inventory records.</p>
+        </div>
+        <div><a href="/learn/verify-an-ai-update/">Try the walkthrough</a></div>
+      </article>
+    </div>
   </section>
   <section class="section wrap" aria-labelledby="build-notes-heading">
     <h2 id="build-notes-heading">Build notes</h2>
     <NoteList notes={notes} headingLevel="h3" />
     <div class="case-links"><a href="/notes/">All build notes</a><a href="/now/">What I’m working on now</a><a href="/rss.xml">Follow via RSS</a></div>
-  </section>
-  <section class="section background-tools wrap">
-    <div class="experience">
-      <h2>Customer delivery background</h2>
-      <p>At Citrin Cooperman, I managed a five-person implementation team. At Workiva, I led 6–12 concurrent implementations.</p>
-      <p>At LSL, I scoped consulting engagements, prepared estimates and statements of work, and led Workiva delivery for city and county finance teams through client sign-off. I also directed AI-assisted development of Python reporting tools reused across engagements. I built internal review workflows that compare reports with source records and route discrepancies for human review before client changes.</p>
-      <div class="case-links"><a href="/experience/">Career history</a><a href="/experience/connected-reporting/">Connected-reporting implementation</a><a href="/fit/#scope">Scope and client enablement</a></div>
-    </div>
-    <div class="technical-work">
-      <h2>Technical tools</h2>
-      <div class="projects">
-        <article class="project">
-          <div>
-            <h3><a href="/work/accounting-acceptance-lab/">Accounting Acceptance Lab</a></h3>
-            <p>Testing whether accounting agents use the right evidence and recover without duplicate ledger changes. Synthetic accounting cases.</p>
-          </div>
-          <div>
-            <a href="/work/accounting-acceptance-lab/" aria-label="About the project: Accounting Acceptance Lab">Details</a>
-            <a href="https://github.com/dbett4/accounting-acceptance-lab" aria-label="View repository: Accounting Acceptance Lab">View repository</a>
-          </div>
-        </article>
-        <article class="project">
-          <div>
-            <h3><a href="/work/regulated-reporting-mcp/">Regulated Reporting MCP</a></h3>
-            <p>Exploring limits on AI agents changing reports, with caller-confirmed default writes. Mock-data demo.</p>
-          </div>
-          <div>
-            <a href="/work/regulated-reporting-mcp/" aria-label="About the project: Regulated Reporting MCP">Details</a>
-            <a href="https://github.com/dbett4/regulated-reporting-mcp" aria-label="View repository: Regulated Reporting MCP">View repository</a>
-          </div>
-        </article>
-      </div>
-      <a class="section-link" href="/work/">More technical work</a>
-    </div>
-  </section>
-  <section class="section wrap teaching" aria-labelledby="teaching-heading">
-    <h2 id="teaching-heading">Technical walkthroughs</h2>
-    <div class="projects">
-      <article class="project">
-        <div>
-          <h3><a href="/learn/verify-an-ai-update/">How do you know an AI update worked?</a></h3>
-          <p>Try a valid update, a stale source, a wrong calculation, and a lost response. This interactive lesson explains how to check an automated action and recover without applying it twice.</p>
-          <p class="project-limit">Fictional inventory data. Deterministic checks run in your browser.</p>
-        </div>
-        <div><a href="/learn/verify-an-ai-update/">Try the walkthrough</a></div>
-      </article>
-      <article class="project">
-        <div>
-          <h3><a href="/ai-workflows/">Inside an AI workflow</a></h3>
-          <p>How I connect source records, agent tools, review, and recovery. Examples from internal reporting work sit alongside public projects with inspectable code.</p>
-        </div>
-        <div><a href="/ai-workflows/">Read the workflow guide</a></div>
-      </article>
-    </div>
   </section>
 </Profile>

@@ -11,28 +11,33 @@ test('public identity leads with enterprise delivery and AI workflows while reta
   assert.doesNotMatch(robots, /^Disallow:\s*\/\s*$/m);
   assert.match(robots, /Sitemap: https:\/\/davebettner\.com\/sitemap-index\.xml/);
   const home = read('dist/index.html');
-  assert.match(home, /I build AI tools and agent workflows\./);
-  assert.match(home, /targeting forward deployed engineering and adjacent customer-facing technical roles/i);
+  assert.match(home, /<h1>Enterprise Solutions Architect &amp; Applied AI Builder<\/h1>/);
+  assert.match(home, /roles in enterprise architecture, solutions engineering, deployment strategy, and applied AI delivery/i);
   const mainNav = home.match(/<nav aria-label="Main navigation">([\s\S]*?)<\/nav>/)?.[1] ?? '';
   assert.match(mainNav, />Experience<\/a>/);
   assert.match(mainNav, />AI Workflows<\/a>/);
   assert.doesNotMatch(mainNav, />Notes<\/a>|>Now<\/a>/);
-  assert.match(home, /I own product direction and implementation for Homebase, Passal, and Leasekite, working through AI coding tools/i);
-  assert.match(home, /looking for my next role building AI tools and agent workflows/i);
+  const selectedWork = home.slice(home.indexOf('id="selected-work"'), home.indexOf('id="building"'));
+  assert.match(selectedWork, /Workiva reporting automation/);
+  assert.match(selectedWork, /Connected-reporting implementation/);
+  assert.match(selectedWork, /Regulated Reporting MCP/);
+  assert.match(selectedWork, /Accounting Acceptance Lab/);
+  assert.match(selectedWork, /Krowbar/);
+  assert.doesNotMatch(selectedWork, /Homebase|Leasekite|Passal|Lockfield/);
   assert.match(home, /Customer delivery background/);
   assert.match(home, /managed a five-person implementation team/i);
   assert.match(home, /6–12 concurrent implementations/);
-  assert.ok(home.indexOf('id="selected-work"') < home.indexOf('id="building"'), 'selected products precede the building approach');
-  assert.ok(home.indexOf('id="selected-work"') < home.indexOf('Customer delivery background'), 'selected products precede employment background');
+  assert.ok(home.indexOf('id="selected-work"') < home.indexOf('id="building"'), 'selected work precedes the building approach');
+  assert.ok(home.indexOf('id="selected-work"') < home.indexOf('Customer delivery background'), 'selected work precedes employment background');
   assert.match(home, /href="#selected-work"[^>]*>View selected work/);
   const workflowPage = read('dist/ai-workflows/index.html');
   assert.match(workflowPage, /<a href="\/ai-workflows\/" aria-current="page">AI Workflows<\/a>/);
-  assert.match(workflowPage, /Matched Workiva update-and-validation operation\. Both runs completed the same 48 checks\./);
+  assert.match(workflowPage, /Local benchmark of one matched Workiva update-and-validation run\. Both runs completed the same 48 checks\./);
   assert.match(workflowPage, /58\.3 seconds/);
   assert.match(workflowPage, /13\.4 seconds/);
   assert.match(workflowPage, /110/);
   assert.match(workflowPage, /24/);
-  assert.match(workflowPage, /does not establish whole-engagement time savings or labor savings/);
+  assert.match(workflowPage, /Batching API requests helped cut runtime by 77% and requests by 78% in this benchmark/);
   assert.match(home, /Based in Des Moines/);
   const experience = read('dist/experience/index.html');
   assert.match(experience, /href="\/experience\/connected-reporting\/"/);
@@ -41,24 +46,23 @@ test('public identity leads with enterprise delivery and AI workflows while reta
   assert.match(mcp, /other tools return receipts or readback according to their contracts/);
   assert.doesNotMatch(mcp, /default tools check approval before writes and read the result back/);
   const about = read('dist/about/index.html');
-  assert.match(about, /I studied accounting\. My career has been in software implementation and customer delivery\./);
   assert.match(about, /Master of Accounting/);
   assert.match(about, /B\.S\. in Accounting/);
-  assert.match(about, /enterprise implementation leadership, solutions architecture, and applied AI roles/i);
-  assert.match(about, /I own product direction, interface design, and implementation for Homebase, Passal, and Leasekite/);
-  assert.ok(about.indexOf('I carry product decisions through implementation') < about.indexOf('Accounting education'), 'product contribution leads the about page');
-  for (const route of ['', 'experience/', 'work/', 'fit/', 'about/']) {
+  assert.ok(about.indexOf('Customer delivery') < about.indexOf('Accounting education'), 'customer delivery leads the about page');
+  assert.match(about, /Applied AI for financial reporting/);
+  for (const route of ['', 'experience/', 'work/', 'fit/', 'about/', 'ai-workflows/']) {
     const page = read('dist/' + route + 'index.html');
     assert.doesNotMatch(page, /\b(?:an|former|practicing|practising) accountant\b|Accounting background\.|Accounting, technology, and customer delivery/i);
-    assert.match(page, /Dave Bettner builds AI tools and agent workflows/);
-    assert.match(page, /"jobTitle":"AI tools and agent-workflow builder"/);
+    assert.match(page, /Dave Bettner is an Enterprise Solutions Architect and Applied AI Builder/);
+    assert.match(page, /"jobTitle":"Enterprise Solutions Architect & Applied AI Builder"/);
+    assert.doesNotMatch(page, /through AI coding tools|Since March 2026/);
     assert.doesNotMatch(page, /"jobTitle":"(?:Forward Deployed Engineer|Accountant|CPA)"/i);
   }
   const projects = read('dist/work/index.html');
-  assert.match(projects, /personal projects/i);
+  assert.match(projects, /Other projects and experiments/);
   assert.match(projects, /synthetic|mock/i);
   assert.doesNotMatch(home, /0-to-1|PROOF TRAVELS|Operating rules|FIRST 90 DAYS/);
-  for (const route of ['', 'experience/', 'work/', 'fit/', 'about/']) {
+  for (const route of ['', 'experience/', 'work/', 'fit/', 'about/', 'ai-workflows/']) {
     const page = read('dist/' + route + 'index.html');
     assert.doesNotMatch(page, /<meta[^>]+name="robots"[^>]+noindex/);
     assert.doesNotMatch(page, /class="(?:eyebrow|section-index|rule-number)"/);

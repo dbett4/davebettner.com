@@ -1,7 +1,8 @@
 import { githubUrl, linkedinUrl } from './site-links';
 export const siteUrl = 'https://davebettner.com';
-export const siteTitle = 'Dave Bettner | AI Tools & Agent Workflows';
-export const siteDescription = 'Dave Bettner builds AI tools and agent workflows, drawing on 10+ years in enterprise software and customer delivery, including Workiva implementation and team leadership.';
+export const profileHeadline = 'Enterprise Solutions Architect & Applied AI Builder';
+export const siteTitle = `Dave Bettner | ${profileHeadline}`;
+export const siteDescription = 'Dave Bettner is an Enterprise Solutions Architect and Applied AI Builder with 10+ years in financial reporting, enterprise integrations, and customer delivery.';
 export const identitySeoLead = siteDescription;
 export const personSchema = {
  '@type': 'Person',
@@ -12,9 +13,9 @@ export const personSchema = {
  url: siteUrl,
  image: [siteUrl + '/images/dave-bettner-headshot-square.webp', siteUrl + '/images/dave-bettner-headshot-portrait-640.webp', siteUrl + '/images/dave-bettner-profile-social.jpg'],
  description: siteDescription,
- jobTitle: 'AI tools and agent-workflow builder',
+ jobTitle: profileHeadline,
  homeLocation: { '@type': 'Place', name: 'Des Moines, Iowa' },
- knowsAbout: ['Enterprise software delivery', 'Implementation leadership', 'AI workflows', 'Financial reporting', 'Customer engagements', 'API integrations', 'Python', 'Product development', 'Interface design', 'AI coding tools'],
+ knowsAbout: ['Enterprise solutions architecture', 'Solutions engineering', 'Deployment strategy', 'Applied AI delivery', 'Financial reporting', 'API integration', 'SSO', 'ERP integration', 'Python', 'Model Context Protocol', 'AI evaluation'],
  sameAs: [linkedinUrl, githubUrl],
 };
 export const websiteSchema = {

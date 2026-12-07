@@ -1,43 +1,53 @@
 ---
 import Profile from '../../layouts/Profile.astro';
 import SelectedProducts from '../../components/SelectedProducts.astro';
-import { projects } from '../../data/profile-projects';
+import { projects, reportingTools } from '../../data/profile-projects';
 ---
-<Profile title="Projects — Dave Bettner" page="work" description="Explore Dave Bettner’s current work on Homebase, a private business operating workspace, alongside Passal, Leasekite, Krowbar, and agent tools.">
+<Profile title="Enterprise and Applied AI Projects — Dave Bettner" page="work" description="Explore Dave Bettner’s enterprise reporting implementations, applied AI workflows, and open-source tools.">
   <section class="page-intro wrap">
-    <h1>Products and tools.</h1>
+    <h1>Enterprise delivery and applied AI</h1>
+    <p class="lead">Reporting integrations, agent tools for financial workflows, and tests that check what changed.</p>
   </section>
-  <section class="wrap" style="padding-bottom: 64px">
-    <SelectedProducts headingLevel="h2" />
-  </section>
-  <section class="section wrap" aria-labelledby="business-work-heading">
-    <h2 id="business-work-heading">Building the business workflow</h2>
-    <p>Connect client intake, creative review, supplier qualification, and delivery preparation while keeping owner decisions tied to the right version.</p>
-    <p><a href="/work/business-operations/">Read the business-building cases</a></p>
+  <section class="section wrap" aria-labelledby="delivery-heading">
+    <h2 id="delivery-heading">Reporting implementations</h2>
+    <ul class="archive-list">
+      <li>
+        <a href="/ai-workflows/#selected-work">Workiva automation and benchmarks</a>
+        <p>Cash-flow review, municipal budget intake, and a matched update-and-validation benchmark.</p>
+      </li>
+      <li>
+        <a href="/experience/connected-reporting/">Connected reporting</a>
+        <p>A bidirectional API integration, single sign-on, and audit trail delivered through executive sign-off.</p>
+      </li>
+    </ul>
   </section>
   <section class="paper">
     <div class="section wrap page-projects">
-      <h2 style="margin-bottom: 24px; font-size: 32px">Technical tools</h2>
-      <p style="max-width: 760px; margin-bottom: 38px">These personal projects explore how agents use APIs, check evidence, and recover from failed actions. The code and demos are separate from my client delivery work. <a href="/ai-workflows/">See the workflows and personal stack behind this approach.</a> <a href="/learn/verify-an-ai-update/">Try the interactive workflow lesson.</a></p>
       <div class="project-list">
-        {projects.slice(0, 2).map(project => <article class="project">
-          <h2><a href={'/work/' + project.id + '/'}>{project.name}</a></h2>
+        {reportingTools.map(project => <article class="project">
+          <h2><a href={`/work/${project.id}/`}>{project.name}</a></h2>
           <p>{project.summary}</p>
           <p class="project-limit">{project.scope}</p>
           <div class="project-links">
-            <a href={'/work/' + project.id + '/'} aria-label={`About the project: ${project.name}`}>About the project</a>
+            <a href={`/work/${project.id}/`} aria-label={`About the project: ${project.name}`}>About the project</a>
             <a href={project.repo} aria-label={`View repository: ${project.name}`}>View repository</a>
           </div>
         </article>)}
       </div>
+      <SelectedProducts headingLevel="h2" />
       <section class="archive">
-        <h2>Further technical work</h2>
+        <h2>More technical projects</h2>
         <ul class="archive-list">
           {projects.slice(2).map(project => <li>
-            <a href={'/work/' + project.id + '/'}>{project.name}</a>
+            <a href={`/work/${project.id}/`}>{project.name}</a>
             <p>{project.summary}</p>
           </li>)}
         </ul>
+      </section>
+      <section class="archive" aria-labelledby="other-projects-heading">
+        <h2 id="other-projects-heading">Other projects and experiments</h2>
+        <SelectedProducts archive />
+        <p><a href="/work/business-operations/">Business operations case studies</a></p>
       </section>
     </div>
   </section>

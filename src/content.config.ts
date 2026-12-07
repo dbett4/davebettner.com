@@ -7,8 +7,12 @@ const notes = defineCollection({
     title: z.string(),
     description: z.string(),
     date: z.coerce.date(),
-    project: z.enum(['homebase', 'krowbar', 'ai-workflows']),
+    project: z.enum(['homebase', 'krowbar', 'ai-workflows', 'lockfield']),
     draft: z.boolean().default(true),
+    crosspost: z.object({
+      publication: z.string(),
+      url: z.string().url(),
+    }).optional(),
   }),
 });
 

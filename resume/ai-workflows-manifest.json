@@ -1,12 +1,12 @@
 {
-  "source": "resume/dave-bettner-business-operations-candidate.md",
-  "sourceSha256": "bd51676ac9bcd43a3c637ebb3fb71c1bf5f4cb984b83280ca4dfceb09a86809c",
-  "html": "resume/dave-bettner-resume-candidate.html",
-  "htmlSha256": "ac2e14259bee8632a42ea48958ab9a90b289230f984e3af366bf92fb831d5dc4",
+  "source": "resume/dave-bettner-ai-workflows.md",
+  "sourceSha256": "a7011e96707209e416dab821e67f569a90c4ddaccfefed37ce0fc2214a164c8e",
+  "html": "resume/dave-bettner-ai-workflows.html",
+  "htmlSha256": "9473dd2d4500f1f12472a879d6a5ad88bf0b1ae37fa428f58a4ac395d13497c8",
   "css": "resume/ai-workflows.css",
-  "cssSha256": "4554a3a8379426957daeb531361f8e13a16f307bd22b816d4b1c195ffaf2fa44",
+  "cssSha256": "141b6b4e1bea8fbbfff582ab59cb6ba2b06faf9034fe7104a57d8d7e3f38ee35",
   "font": "public/fonts/manrope.woff2",
   "fontSha256": "a30ddcd349703aff7464c34bef3fffdff405ee50c113440d7c8693c02d210972",
-  "pdf": "resume/dave-bettner-business-operations.pdf",
-  "pdfSha256": "bc1026bcfb4612c68028091fded76e5c50ac495c875d74032d444942dab4e4e1"
+  "pdf": "resume/dave-bettner-ai-workflows.pdf",
+  "pdfSha256": "09100feee0f5bf02b5baa20866cb83198a4be17235633de15784b1a6e3218b5d"
 }

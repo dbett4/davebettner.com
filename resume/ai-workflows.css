@@ -3,21 +3,27 @@
   src: url('../public/fonts/manrope.woff2') format('woff2');
   font-weight: 200 800;
 }
-@page { size: Letter; margin: .42in .55in; }
+
+@page { size: Letter; margin: .45in .55in; }
 * { box-sizing: border-box; }
-body { margin: 0; color: #181b20; font: 9.6pt/1.35 Manrope, Arial, sans-serif; }
-header { display: none; }
-h1 { margin: 0 0 6px; font-size: 22pt; font-weight: 700; line-height: 1.1; }
-h2 { margin: 15px 0 7px; padding-top: 7px; border-top: 1px solid #d1d5db; font-size: 11pt; font-weight: 700; }
-h3 { margin: 11px 0 3px; font-size: 10pt; font-weight: 700; break-after: avoid; }
-p { margin: 0 0 8px; }
+body { margin: 0; color: #181b20; font: 10pt/1.35 Manrope, Arial, sans-serif; }
+#title-block-header { display: none; }
+h1 { margin: 0 0 4px; font-size: 25pt; font-weight: 800; line-height: 1.1; }
+.headline { margin-bottom: 5px; font-size: 11.5pt; font-weight: 700; }
+h2 { margin: 10px 0 5px; padding-top: 5px; border-top: 1px solid #cbd1d8; font-size: 11pt; line-height: 1.25; }
+h3 { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; margin: 7px 0 1px; font-size: 10pt; break-after: avoid; }
+h3 span { color: #394552; font-size: 9.5pt; font-weight: 600; }
+p { margin: 0 0 4px; }
 a { color: inherit; text-decoration: none; }
-ul { margin: 4px 0 8px; padding-left: 16px; }
-li { margin-bottom: 3px; }
-li, h1 { break-inside: avoid; }
-.page-break { break-before: page; }
+ul { margin: 0; padding-left: 15px; }
+li { margin-bottom: 2px; break-inside: avoid; }
+h1, h2 { break-after: avoid; }
+
 @media screen {
-  body { max-width: 7.4in; margin: 32px auto; padding: 20px; }
+  body { max-width: 8.5in; margin: 24px auto; padding: .45in .55in; }
   a { text-decoration: underline; text-underline-offset: 2px; }
-  .page-break { margin-top: 40px; }
+}
+
+@media screen and (max-width: 540px) {
+  body { padding: 0 20px; }
 }
